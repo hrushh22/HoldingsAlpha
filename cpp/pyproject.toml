@@ -1,0 +1,26 @@
+[build-system]
+requires = ["scikit-build-core>=0.10"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "holdingsalpha-book"
+version = "0.1.0"
+description = "C++20 limit order book and level 2 book with Python bindings"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[dependency-groups]
+test = ["pytest>=8"]
+
+[tool.scikit-build]
+minimum-version = "build-system.requires"
+wheel.packages = []
+cmake.build-type = "Release"
+
+[tool.scikit-build.cmake.define]
+HOLDINGSALPHA_BUILD_TESTS = "OFF"
+HOLDINGSALPHA_BUILD_BENCHMARKS = "OFF"
+HOLDINGSALPHA_BUILD_BINDINGS = "ON"
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]

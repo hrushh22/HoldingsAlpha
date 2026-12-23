@@ -1,0 +1,44 @@
+name: crypto-collect
+# One snapshot of every free crypto source each hour. Files are kept as run artifacts and, when the
+# HF_TOKEN secret is set, pushed to a private Hugging Face dataset.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/holdingsalpha/crypto/collectors/**"
+      - ".github/workflows/crypto-collect.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crypto-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --no-default-groups --group hub
+      - name: snapshot
+        run: uv run --no-sync python -m holdingsalpha.crypto.collectors.run --out data/crypto/raw
+      - name: upload to Hugging Face
+        if: env.HF_TOKEN != ''
+        run: uv run --no-sync python -m holdingsalpha.crypto.collectors.upload --src data/crypto/raw
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crypto-${{ github.run_id }}
+          path: data/crypto/raw
+          retention-days: 90
+          if-no-files-found: warn

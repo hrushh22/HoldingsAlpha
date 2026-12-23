@@ -1,0 +1,29 @@
+name: cpp
+
+on:
+  push:
+    branches: [main]
+    paths: ["cpp/**", ".github/workflows/cpp.yml"]
+  pull_request:
+    paths: ["cpp/**", ".github/workflows/cpp.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Configure
+        run: cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build cpp/build -j
+      - name: Test
+        run: ctest --test-dir cpp/build --output-on-failure
+      - name: Build the Python module and run its tests
+        run: |
+          uv venv cpp/build/venv
+          uv pip install --python cpp/build/venv/bin/python ./cpp pytest
+          cpp/build/venv/bin/python -m pytest cpp/python/tests

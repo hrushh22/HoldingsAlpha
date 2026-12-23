@@ -1,0 +1,23 @@
+# planning notes stay local
+/plan.md
+.env
+._*
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+# data and artifacts are rebuilt by the pipeline, never committed
+/data/
+/runs/
+/mlruns/
+mlflow.db
+*.parquet
+!tests/fixtures/**/*.parquet
+# C++ build output
+/cpp/build/
+*.so
+*.dylib

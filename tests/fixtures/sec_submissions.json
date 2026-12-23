@@ -1,0 +1,16 @@
+{
+  "cik": "1000001",
+  "name": "Alpha Index Trust",
+  "filings": {
+    "recent": {
+      "accessionNumber": ["0001000001-24-000011", "0001000001-24-000010"],
+      "filingDate": ["2024-03-15", "2024-02-28"],
+      "reportDate": ["2023-12-31", "2023-12-31"],
+      "acceptanceDateTime": ["2024-03-15T20:41:07.000Z", "2024-02-28T14:05:33.000Z"],
+      "act": ["40", "40"],
+      "form": ["NPORT-P/A", "NPORT-P"],
+      "primaryDocument": ["primary_doc.xml", "primary_doc.xml"]
+    },
+    "files": []
+  }
+}
