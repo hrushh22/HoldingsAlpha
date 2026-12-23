@@ -25,7 +25,7 @@ regressed on the five factors plus momentum compounded to quarters.
   logged so far that does not clear a multiple testing bar. The Fama-MacBeth slope is not significant.
 - The number of holders has a significant positive slope with controls but a negative spread alpha.
   The two views disagree. Held value is not market capitalisation so this may still proxy for size.
-- Stocks missing from the price dataset are dropped and these are often delisted losers so results tilt toward
-  survivors. The preregistered test needs a price source with delisted names.
+- Stocks missing from the price dataset are dropped and these are often delisted losers.
+  Results tilt toward survivors. The preregistered test needs a source with delisted names.
 
 Tests tried so far are in results/trials.csv and must be counted when judging any t statistic here.
