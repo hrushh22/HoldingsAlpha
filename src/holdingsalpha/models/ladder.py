@@ -109,12 +109,12 @@ def spread_turnover(
         g = ranked.filter(pl.col(time_col) == p)
         long = g.filter(pl.col("bucket") == q - 1)
         short = g.filter(pl.col("bucket") == 0)
-        ls = long["target"].mean() - short["target"].mean()  # type: ignore[operator]
+        ls = float(np.mean(long["target"].to_numpy()) - np.mean(short["target"].to_numpy()))
         lset, sset = set(long[key].to_list()), set(short[key].to_list())
         if prev_long:
             turn = 1.0 - 0.5 * (len(lset & prev_long) / len(lset) + len(sset & prev_short) / len(sset))
         else:
             turn = 1.0
-        rows.append({time_col: p, "long_short": float(ls), "turnover": float(turn)})
+        rows.append({time_col: p, "long_short": ls, "turnover": float(turn)})
         prev_long, prev_short = lset, sset
     return pl.DataFrame(rows)

@@ -20,9 +20,9 @@ def _frame(n_periods: int = 14, n: int = 300, signal: float = 0.5) -> pl.DataFra
 
 def test_prepare_is_within_period() -> None:
     p = prepare(_frame(), ["f1", "f2"])
-    m = p.group_by("period").agg(pl.col("f1").mean().abs().max().alias("m"))
-    assert m["m"].max() < 1e-6
-    assert abs(p["rank_target"].mean()) < 1e-6  # type: ignore[arg-type]
+    m = p.group_by("period").agg(pl.col("f1").mean().alias("m"))["m"].to_numpy()
+    assert float(np.abs(m).max()) < 1e-6
+    assert abs(float(np.mean(p["rank_target"].to_numpy()))) < 1e-6
 
 
 def test_walk_forward_uses_only_old_labels() -> None:
@@ -51,4 +51,4 @@ def test_signal_is_recovered_out_of_sample() -> None:
     corr = np.corrcoef(out["pred_ridge"].to_numpy(), out["target"].to_numpy())[0, 1]
     assert corr > 0.3
     st = spread_turnover(out, "pred_ridge")
-    assert st["long_short"].mean() > 0  # type: ignore[operator]
+    assert float(np.mean(st["long_short"].to_numpy())) > 0
