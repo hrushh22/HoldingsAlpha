@@ -7,7 +7,8 @@ Raw data from these sources is not redistributed in this repository. Code downlo
 | Deribit public API | Option chains, perpetuals, DVOL | Free, no key | Pending |
 | OKX public API | Perpetual funding, open interest, mark prices | Free, no key | Pending |
 | Hyperliquid info API | Perpetual funding, open interest, prices | Free, no key | Pending |
-| SEC EDGAR, Form N-PORT and Form 13F data sets | Fund holdings and filing times | Free, public domain | Pending |
+| Hugging Face dataset trader298/sec-nport | Parquet mirror of the SEC N-PORT data sets, used for the demo build | Free, no login, CC0 as stated on the dataset page. A third-party copy of public SEC data that is not checked against the originals | Pending |
+| SEC EDGAR, Form N-PORT and Form 13F data sets | Fund holdings and filing times | Public domain. The site asks for a contact string in the user agent so it is not used here | Pending |
 | Kenneth R. French Data Library | Factor returns | Free | Pending |
 | Open Source Asset Pricing (Chen and Zimmermann) | Stock predictors | Free | Pending |
 | FRED | Macro series | Free key | Pending |
