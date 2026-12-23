@@ -2,7 +2,7 @@
 
 Point-in-time research on fund holdings, flows and liquidity in US equities and crypto.
 
-Status: early build. The tools below are written and tested. No research results exist yet because the data builds that feed them have not run. Nothing here should be read as a performance claim.
+Status: early build. The tools below are written and tested. One exploratory pilot has run on 28 quarters of an open N-PORT mirror and is written up in results/pilot.md with its limits. The preregistered tests have not run and nothing here should be read as a performance claim.
 
 ## What this is
 

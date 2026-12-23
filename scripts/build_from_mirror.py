@@ -40,7 +40,14 @@ def build_quarter(src: Path, rel: Path, out: Path) -> dict[str, int]:
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         for table in TABLES:
-            lf = pl.scan_parquet(src / table / rel.parent.name / rel.name / "data.parquet")
+            path = src / table / rel.parent.name / rel.name / "data.parquet"
+            if not path.exists():
+                if table != "IDENTIFIERS":
+                    raise FileNotFoundError(path)
+                header = "HOLDING_ID\tIDENTIFIER_ISIN\tIDENTIFIER_TICKER\n"
+                (folder / "IDENTIFIERS.tsv").write_text(header)
+                continue
+            lf = pl.scan_parquet(path)
             if table == "FUND_REPORTED_HOLDING":
                 lf = lf.filter(pl.col("ASSET_CAT").is_in(EQUITY))
             _text(lf.collect()).write_csv(folder / f"{table}.tsv", separator="\t", quote_style="never")
@@ -65,6 +72,11 @@ def main() -> None:
     a = ap.parse_args()
     for qdir in quarter_dirs(a.src):
         rel = qdir.relative_to(a.src / "SUBMISSION")
+        tag = f"{rel.parent.name.split('=')[1]}q{rel.name.split('=')[1]}"
+        if (a.out / f"{tag}_positions.parquet").exists():
+            continue
+        if not all((a.src / t / rel / "data.parquet").exists() for t in TABLES[:4]):
+            continue
         print(rel, build_quarter(a.src, rel, a.out), flush=True)
 
 
