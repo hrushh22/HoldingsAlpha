@@ -2,7 +2,7 @@
 
 Point-in-time research on fund holdings, flows and liquidity in US equities and crypto.
 
-Status: early build. The tools below are written and tested. One exploratory pilot has run on 28 quarters of an open N-PORT mirror and is written up in results/pilot.md with its limits. The preregistered tests have not run and nothing here should be read as a performance claim.
+Status: research build with first results on open data. Every result so far is exploratory and none is one of the preregistered tests. The headline outcome is honest: the holdings signals and fitted models do not beat their baselines after costs on 16 test quarters. The crypto funding forecasts and carry show clear but regime dependent results. Nothing here should be read as a performance claim.
 
 ## What this is
 
@@ -44,8 +44,38 @@ src/holdingsalpha/
     flows/             stablecoin issuance, event studies, predictive regressions
 cpp/                   C++20 limit order book with Python bindings and benchmarks
 tests/
-.github/workflows/     CI, C++ build and the hourly collector
+.github/workflows/     CI, C++ build, the hourly collector, the forward test and the results page
+scripts/               data builders and the study runs that write results/
 ```
+
+## Results so far
+
+Everything below was built on open data with the code in this repository. Each page lists its own limits.
+
+- results/ladder.md: ridge and elastic net and gradient boosting and a small neural net against three fixed rules in walk-forward tests with a label embargo. No model reaches a net t statistic of 2 and the deflated Sharpe probability of the best one is 0.21.
+- results/h1_exploratory.md: holdings signals with size and momentum and reversal controls. Conviction weighted buying and ownership breadth change show little. Number of holders has a significant slope that disagrees with its quintile spread.
+- results/conformal.md: split and adaptive conformal coverage under shift. Adaptive helps in two of three years where split misses and the preregistered claim is not supported.
+- results/c1_funding_carry.md: funding forecasts beat persistence in 12 of 24 model and symbol pairs and carry earns mostly in 2020 and 2021.
+- results/pilot.md: a first pass with prices implied by fund filings.
+- results/preregistration.md: every question the project will answer written before any test window number existed.
+- forward/: live funding forecasts for OKX perpetuals written and hashed before each settlement and scored afterward.
+- A results page is built from these files by scripts/build_site.py into docs/index.html.
+
+A bug worth knowing about: an early version of the return alignment had a sign error that paired signals with past returns. The result looked spectacular and was wrong. Return alignment now has unit tests that fail on that error.
+
+## Reproducing
+
+```
+make setup
+python scripts/fetch_binance.py --root data/crypto/binance
+python scripts/run_c1.py --root data/crypto/binance --out results/c1_funding_carry.md
+python scripts/build_from_mirror.py --src data/raw/nport_hf --out data/warehouse
+python scripts/fetch_prices.py --warehouse data/warehouse --out data/raw/prices_hf
+python scripts/make_study_frame.py --warehouse data/warehouse --prices data/raw/prices_hf
+python scripts/run_ladder.py --frame data/warehouse/study_frame.parquet --out results/ladder.md
+```
+
+The N-PORT Parquet mirror is the Hugging Face dataset trader298/sec-nport and the prices come from AYUSHKHAIRE/all-stock-market-data-daily-updates. Both state a CC0 license. Their provenance is third party so treat the equity results as a demonstration.
 
 ## Running
 

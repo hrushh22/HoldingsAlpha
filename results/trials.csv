@@ -20,3 +20,6 @@ trial_id,model,params,window,metrics,timestamp
 19,ladder,"{""features"": [""breadth_change"", ""conviction_net_buying"", ""n_holders"", ""hhi"", ""log_held"", ""mom"", ""rev"", ""vol""], ""model"": ""mlp""}",walk forward,"{""ic_t"": 1.5060561497047222, ""mean_ic"": 0.018006436566121463, ""sharpe"": 0.050250549554441845}",2026-12-23T23:00:38.787378+00:00
 20,conformal,"{""alpha"": 0.1, ""gamma"": 0.05, ""model"": ""pred_mlp""}",walk forward,"{""aci_years_ok"": 4.0, ""split_years_ok"": 4.0}",2026-12-23T23:01:06.899774+00:00
 21,conformal,"{""alpha"": 0.1, ""gamma"": 0.05, ""model"": ""pred_mlp""}",walk forward,"{""aci_years_ok"": 2.0, ""split_years_ok"": 1.0}",2026-12-23T23:01:38.637269+00:00
+22,c1_carry,"{""entry"": 0.1, ""exit"": 0.02}",2020 to 2026,"{""sharpe"": 1.8005266913521152}",2026-12-23T23:09:04.402409+00:00
+23,c1_carry,"{""entry"": 0.15, ""exit"": 0.08}",2020 to 2026,"{""sharpe"": 5.813550069800183}",2026-12-23T23:09:04.455124+00:00
+24,c1_carry,"{""entry"": 0.25, ""exit"": 0.1}",2020 to 2026,"{""sharpe"": 4.8785026709334804}",2026-12-23T23:09:04.553296+00:00
