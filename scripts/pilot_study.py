@@ -9,7 +9,6 @@ Returns are noisy and split days are dropped. This is a pilot with no claim to t
 from __future__ import annotations
 
 import argparse
-import glob
 from datetime import date
 from pathlib import Path
 
@@ -20,22 +19,10 @@ from holdingsalpha.evaluation.ic import ic_summary, rank_ic_by_period
 from holdingsalpha.evaluation.ledger import TrialLedger
 from holdingsalpha.evaluation.newey_west import newey_west_tstat
 from holdingsalpha.evaluation.portfolios import quantile_portfolios
-from holdingsalpha.features import (
-    breadth_change,
-    build_panel,
-    conviction_net_buying,
-    crowding,
-    quarterly_changes,
-)
+from holdingsalpha.features.dataset import build_features, load_table
 from holdingsalpha.ingest.prices import implied_prices
 
-MIN_FUNDS_PER_QUARTER = 1000
 MIN_HOLDERS_FOR_PRICE = 5
-
-
-def _load(warehouse: Path, table: str) -> pl.DataFrame:
-    files = sorted(glob.glob(str(warehouse / f"*_{table}.parquet")))
-    return pl.concat([pl.read_parquet(f) for f in files])
 
 
 def _qi(col: str) -> pl.Expr:
@@ -66,18 +53,9 @@ def quarter_returns(positions: pl.DataFrame, filings: pl.DataFrame) -> pl.DataFr
 
 
 def build_dataset(warehouse: Path) -> pl.DataFrame:
-    filings = _load(warehouse, "filings")
-    positions = _load(warehouse, "positions")
-    panel = build_panel(filings, positions, min_funds=MIN_FUNDS_PER_QUARTER)
-    ch = quarterly_changes(panel)
-    assets = panel.group_by("fund", "period").agg(pl.col("value").sum().alias("assets"))
-    feats = (
-        breadth_change(ch)
-        .join(conviction_net_buying(ch, assets), on=["security", "period"], how="inner", suffix="_c")
-        .join(crowding(ch), on=["security", "period"], how="inner", suffix="_k")
-        .rename({"security": "cusip"})
-        .select("cusip", "period", "breadth_change", "conviction_net_buying", "n_holders", "hhi")
-    )
+    filings = load_table(warehouse, "filings")
+    positions = load_table(warehouse, "positions")
+    feats = build_features(filings, positions).drop("available_from", "held_value")
     rets = quarter_returns(positions, filings)
     # Features at quarter t pair with the return of quarter t+1, which starts after the filings are public.
     nxt = rets.with_columns((pl.col("qi") - 1).alias("qi")).select("cusip", "qi", pl.col("ret_fwd").alias("target"))

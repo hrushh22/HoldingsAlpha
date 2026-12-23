@@ -8,6 +8,7 @@ Raw data from these sources is not redistributed in this repository. Code downlo
 | OKX public API | Perpetual funding, open interest, mark prices | Free, no key | Pending |
 | Hyperliquid info API | Perpetual funding, open interest, prices | Free, no key | Pending |
 | Hugging Face dataset trader298/sec-nport | Parquet mirror of the SEC N-PORT data sets, used for the demo build | Free, no login, CC0 as stated on the dataset page. A third-party copy of public SEC data that is not checked against the originals | Pending |
+| Hugging Face dataset AYUSHKHAIRE/all-stock-market-data-daily-updates | Daily adjusted prices per ticker for the exploratory study | Free, no login, CC0 as stated on the dataset page. Original source is not documented and delisted names are missing. Raw files are not committed | Pending |
 | SEC EDGAR, Form N-PORT and Form 13F data sets | Fund holdings and filing times | Public domain. The site asks for a contact string in the user agent so it is not used here | Pending |
 | Kenneth R. French Data Library | Factor returns | Free | Pending |
 | Open Source Asset Pricing (Chen and Zimmermann) | Stock predictors | Free | Pending |

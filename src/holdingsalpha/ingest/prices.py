@@ -184,3 +184,25 @@ def coverage_by_year(report: pl.DataFrame) -> pl.DataFrame:
         .agg(pl.col("value_coverage").mean(), pl.col("n_securities").sum())
         .sort("year")
     )
+
+
+def parse_ts_csv(text: str, ticker: str) -> pl.DataFrame:
+    """Parse a per ticker CSV with close, low, open, volume, high and a Unix timestamp column.
+
+    Closes are taken as split and dividend adjusted. Rows with a missing close and
+    non positive prices are dropped. The date is the UTC date of the timestamp.
+    """
+    df = pl.read_csv(io.StringIO(text), infer_schema_length=0)
+    cols = {"close", "low", "open", "volume", "high", "timestamp"}
+    if not cols.issubset(df.columns):
+        raise ValueError(f"missing columns {sorted(cols - set(df.columns))}")
+    out = df.select(
+        pl.lit(ticker).alias("ticker"),
+        pl.from_epoch(pl.col("timestamp").cast(pl.Int64, strict=False), time_unit="s").dt.date().alias("date"),
+        pl.col("open").cast(pl.Float64, strict=False),
+        pl.col("high").cast(pl.Float64, strict=False),
+        pl.col("low").cast(pl.Float64, strict=False),
+        pl.col("close").cast(pl.Float64, strict=False),
+        pl.col("volume").cast(pl.Float64, strict=False),
+    )
+    return out.filter(pl.col("close").is_not_null() & (pl.col("close") > 0)).unique(subset=["date"]).sort("date")
