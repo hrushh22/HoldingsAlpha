@@ -2,7 +2,7 @@
 
 Point-in-time research on fund holdings, flows and liquidity in US equities and crypto.
 
-Status: early build. The crypto data collectors run every hour. Everything else is being built and nothing below is a result yet.
+Status: early build. The tools below are written and tested. No research results exist yet because the data builds that feed them have not run. Nothing here should be read as a performance claim.
 
 ## What this is
 
@@ -29,9 +29,22 @@ Live
 
 ```
 src/holdingsalpha/
-  crypto/collectors/   hourly public data snapshots
+  evaluation/          Newey-West, Fama-MacBeth, rank IC, purged and combinatorial CV, Deflated Sharpe,
+                       probability of backtest overfitting, Diebold-Mariano, trial ledger
+  ingest/              SEC N-PORT and 13F data sets, Fama-French, FRED, price loaders
+  warehouse/           point-in-time core: NYSE calendar, availability times, as-of joins, identifier maps
+  portfolio/           covariance estimators, optimizers, cost models, VaR tests, differentiable optimizer layers
+  conformal/           split, adaptive and weighted conformal prediction, conformal risk control
+  crypto/
+    collectors/        hourly public data snapshots
+    options/           Black-76, implied volatility, SVI and SSVI surfaces, arbitrage checks, hedged PnL
+    perps/             funding forecasts, no-arbitrage benchmark, carry backtest, Binance bulk files
+    micro/             order flow imbalance, lead-lag, Hawkes processes, Avellaneda-Stoikov, markouts
+    defi/              Uniswap v3 math, loss-versus-rebalancing, hedged liquidity provision
+    flows/             stablecoin issuance, event studies, predictive regressions
+cpp/                   C++20 limit order book with Python bindings and benchmarks
 tests/
-.github/workflows/     CI and the hourly collector
+.github/workflows/     CI, C++ build and the hourly collector
 ```
 
 ## Running
