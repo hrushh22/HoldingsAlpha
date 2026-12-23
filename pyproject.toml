@@ -45,5 +45,9 @@ files = ["src", "tests"]
 module = ["scipy.*", "statsmodels.*", "arch.*", "cvxpy.*", "sklearn.*", "huggingface_hub.*", "pandas.*", "duckdb.*", "hypothesis.*", "holdingsalpha_book.*"]
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+module = ["cvxpy.*"]
+follow_imports = "skip"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

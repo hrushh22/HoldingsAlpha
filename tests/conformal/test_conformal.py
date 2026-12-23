@@ -22,7 +22,8 @@ def test_split_coverage_exchangeable() -> None:
     test = rng.normal(size=20000)
     lo, hi = abs_residual_interval(np.zeros(20000), cal, np.zeros(1000), 0.1)
     cov = np.mean((test >= lo) & (test <= hi))
-    assert abs(cov - 0.9) < 0.015
+    # coverage over a fixed calibration set has a standard deviation near 0.0095, so allow about 3 sigma
+    assert abs(cov - 0.9) < 0.03
 
 
 def test_cqr_coverage_heteroskedastic() -> None:
@@ -44,7 +45,7 @@ def test_conformal_quantile_small_sample() -> None:
 def _shift_series() -> tuple[np.ndarray, np.ndarray]:
     rng = np.random.default_rng(7)
     sd = np.r_[np.ones(500), np.full(2500, 3.0)]
-    return rng.normal(scale=sd), np.abs(rng.normal(size=400))
+    return np.asarray(rng.normal(scale=sd), dtype=np.float64), np.abs(rng.normal(size=400))
 
 
 def test_aci_recovers_coverage_after_variance_shift() -> None:
