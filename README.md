@@ -1,107 +1,97 @@
 # HoldingsAlpha
 
-Point-in-time research on fund holdings, flows and liquidity in US equities and crypto.
+Deep learning and quantitative research on crypto and equity markets, built on free public data. Every claim is preregistered before the data is touched and every result is reported with its test, including the ones that failed.
 
-Status: research build with first results on open data. Every result so far is exploratory and none is one of the preregistered tests. The headline outcome is honest: the holdings signals and fitted models do not beat their baselines after costs on 16 test quarters. The crypto funding forecasts and carry show clear but regime dependent results. Nothing here should be read as a performance claim.
+Live demo: https://hrushh22.github.io/HoldingsAlpha/demo.html
+Results site: https://hrushh22.github.io/HoldingsAlpha/
 
-## What this is
+## Headline results
 
-Most backtests in public repos quietly use data before it was available. This project is built around the opposite rule: every record is usable only from the moment it became public, every model is compared against strong baselines with honest statistics and every claim is tested on data the models never saw.
+| Study | Question | Result | Preregistered claims |
+| --- | --- | --- | --- |
+| Volatility forecasting (V1) | Do deep sequence models beat HAR on realised volatility of 8 crypto perpetuals from one minute data? | Yes. At 24 hours a state space model, a TCN and an LSTM cut QLIKE loss by 11 to 16 percent against HAR with Diebold-Mariano t between minus 4.6 and minus 7.0 on 2024 to 2026 test data. At 1 hour they cut it by about 48 percent and HAR drops out of the model confidence set. | V1-a and V1-b supported. V1-c not supported. |
+| Order flow (M1) | How predictable is the next price move from the order book and is it tradable? | The direction of the mid price over the next second is called correctly 79 percent of the time on BTC and 75 percent on ETH on held out days. A transformer beats the linear order flow model at 5 and 10 seconds. No taker or maker rule makes money after fees. | M1-a and M1-c supported. M1-b not supported. |
+| Deep hedging (D1) | Does a neural hedging policy beat Black-Scholes delta under transaction costs? | Yes. Tail loss (95 percent expected shortfall) falls by about 2.2 points of spot at every cost level on 100,000 held out paths from a Heston model calibrated to a live Deribit surface. The gain grows with costs. Most of it comes from Black-Scholes being the wrong model. | D1-a and D1-b supported. |
+| Look-ahead audit | Does an open language model remember market history? | Yes. Given only a date Qwen2.5 7B recalls the Bitcoin price with a median error of about 10 percent before its training cutoff and 7.7 times that after it. It has no skill on next day direction. | Exploratory. |
+| Agentic desk | Can research, risk and execution agents trade safely on point in time tools? | The desk runs end to end with a local open model or a deterministic policy. Hard limits in code cut max drawdown from about 65 percent to 20 percent. No return forecaster tested (ridge, GRU, Kronos) makes money after costs. | Engineering result. No alpha claim. |
 
-Equities
-- A warehouse of SEC N-PORT and 13F fund holdings keyed on EDGAR acceptance time
-- Holdings-change and fund-flow features, fund trade prediction and the causal price impact of flow-induced trading
-- Cross-sectional return models from ridge and gradient boosting up to a pretrained transformer over the whole stock cross-section
-- Backtests judged with Fama-MacBeth regressions, combinatorial purged cross-validation, the Deflated Sharpe Ratio and the probability of backtest overfitting
-- Portfolio construction with costs and risk, including portfolios learned end to end through a differentiable optimizer
+The earlier equity research track (fund holdings, a model ladder, a pretrained cross-sectional transformer, decision focused portfolios, conformal prediction) found no edge after costs. It is kept as a record of method below.
 
-Crypto
-- Hourly snapshots of Deribit BTC and ETH option chains, perpetual funding on Deribit, OKX and Hyperliquid and the DVOL index
-- Perpetual funding forecasts and delta-neutral carry
-- An arbitrage-free implied volatility surface and the variance risk premium
-- Cross-venue microstructure and market making on a C++ order book
-- Uniswap v3 liquidity provider returns against loss-versus-rebalancing
+## How it works
 
-Live
-- Forward tests whose daily predictions are committed with their hash before they can be checked
+```mermaid
+flowchart LR
+  A[data.binance.vision bulk files with sha256 checks] --> B[point in time features]
+  O[OKX public API] --> L[live paper desk every 8 hours]
+  B --> V[volatility models: HAR GARCH EWMA LSTM TCN PatchTST S4D]
+  B --> M[order flow models: OFI logit boosting DeepLOB transformer]
+  B --> F[return forecasters: ridge GRU Kronos]
+  F --> R[research agent]
+  R --> K[risk agent] --> E[execution agent]
+  K -. hard limits in code .-> E
+  E --> P[paper broker with fees impact and funding]
+  L --> H[hashed decision ledger in git]
+```
+
+- Point in time tools. The agents can only call tools that read data up to the decision bar. A unit test changes every later bar and checks that no tool output moves.
+- Risk in code. Name caps, a volatility target, a gross cap and a drawdown breaker are applied after the agents decide. An agent can only lower risk.
+- Local model. The agents run on Qwen2.5 7B (Apache 2.0) through Ollama on a laptop. No paid API.
+- Live and tamper evident. A GitHub Actions job writes a desk decision every eight hours with its sha256 before the outcome exists and scores it afterwards. Funding forecasts and frozen equity scores follow the same pattern.
+- Preregistration. results/preregistration.md holds every claim. Its git history shows each amendment was committed before the matching data was downloaded.
+
+## Results pages
+
+Main studies
+- results/v1_volatility.md: volatility forecasting with Diebold-Mariano tests and a Hansen model confidence set
+- results/m1_orderflow.md: order flow predictability against tradability on 4.2 billion book updates
+- results/d1_deep_hedging.md: deep hedging against Black-Scholes and a no trade band
+- results/lookahead_audit.md: memorised price history in the local model
+- results/desk_backtest_gru.md and results/desk_backtest.md: the agentic desk against baselines
+- results/v1c_desk_vol.md: the volatility forecast inside the desk risk layer (not supported and why)
+- results/kronos_vs_gru.md: a finance foundation model zero shot against ridge and a GRU
+
+Earlier research track
+- results/ladder.md, results/h1_exploratory.md, results/u1_transformer.md, results/u2_decision.md, results/conformal.md, results/u4_flows.md, results/coverage.md, results/pilot.md
+- results/c1_funding_carry.md, results/c2_surface.md, results/c3_microstructure.md, results/c4_defi.md
 
 ## Layout
 
 ```
 src/holdingsalpha/
-  evaluation/          Newey-West, Fama-MacBeth, rank IC, purged and combinatorial CV, Deflated Sharpe,
-                       probability of backtest overfitting, Diebold-Mariano, trial ledger
-  ingest/              SEC N-PORT and 13F data sets, Fama-French, FRED, price loaders
-  warehouse/           point-in-time core: NYSE calendar, availability times, as-of joins, identifier maps
-  portfolio/           covariance estimators, optimizers, cost models, VaR tests, differentiable optimizer layers
-  conformal/           split, adaptive and weighted conformal prediction, conformal risk control
-  crypto/
-    collectors/        hourly public data snapshots
-    options/           Black-76, implied volatility, SVI and SSVI surfaces, arbitrage checks, hedged PnL
-    perps/             funding forecasts, no-arbitrage benchmark, carry backtest, Binance bulk files
-    micro/             order flow imbalance, lead-lag, Hawkes processes, Avellaneda-Stoikov, markouts
-    defi/              Uniswap v3 math, loss-versus-rebalancing, hedged liquidity provision
-    flows/             stablecoin issuance, event studies, predictive regressions
-cpp/                   C++20 limit order book with Python bindings and benchmarks
-tests/
-.github/workflows/     CI, C++ build, the hourly collector, the forward test and the results page
-scripts/               data builders and the study runs that write results/
+  vol/           realised variance, HAR GARCH EWMA, deep sequence models, QLIKE, Diebold-Mariano, model confidence set
+  crypto/micro/  order flow imbalance features, DeepLOB and transformer models, lead-lag, Hawkes, market making
+  hedging/       Heston pricer and calibration, path simulation, deep hedging with CVaR, benchmarks
+  desk/          agents, tools, risk limits, paper broker, local model backend, live paper desk
+  evaluation/    Newey-West, Fama-MacBeth, purged CV, deflated Sharpe, overfitting probability, trial ledger
+  crypto/        options surfaces, funding and carry, DeFi, flows
+  dl/ models/ features/ warehouse/ portfolio/ conformal/ execution/ forward/
+cpp/             C++20 limit order book with Python bindings
+scripts/         data builders and the study runs that write results/
+train/           jobs for the free Kaggle GPU
+tests/           unit tests including leak tests
 ```
-
-## Results so far
-
-Everything below was built on open data with the code in this repository. Each page lists its own limits.
-
-- results/ladder.md: ridge and elastic net and gradient boosting and a small neural net against three fixed rules in walk-forward tests with a label embargo. No model reaches a net t statistic of 2 and the deflated Sharpe probability of the best one is 0.21.
-- results/h1_exploratory.md: holdings signals with size and momentum and reversal controls. Conviction weighted buying and ownership breadth change show little. Number of holders has a significant slope that disagrees with its quintile spread.
-- results/conformal.md: split and adaptive conformal coverage under shift. Adaptive helps in two of three years where split misses and the preregistered claim is not supported.
-- results/c1_funding_carry.md: funding forecasts beat persistence in 12 of 24 model and symbol pairs and carry earns mostly in 2020 and 2021.
-- results/u2_decision.md: a portfolio layer trained end to end on the Sharpe ratio against the same layer on a separate forecast. End to end looks better but the paired difference and the deflated Sharpe probability do not support the claim.
-- results/u1_transformer.md: a cross-sectional transformer pretrained on prices and fine-tuned on holdings with four sizes and an attention ablation on a free GPU. None of the three preregistered claims is supported.
-- results/c2_surface.md: SVI fits for eight live Deribit expiries and a shared parameter SSVI surface with no calendar or butterfly violations. One snapshot.
-- results/c3_microstructure.md: one half hour of Binance trades with perpetual leading spot by about 50 ms and a Hawkes fit that is poor.
-- results/c4_defi.md: swaps in the Uniswap v3 USDC and WETH pool against the Binance price. About 63 percent of volume trades toward the exchange price and the arbitrage profit is close to fee income.
-- results/u4_flows.md: inferred mutual fund flows and a price move that reverses over the following year. The flow is inferred so read it as descriptive.
-- results/coverage.md: how much of fund equity value has prices and how delisting would move the spreads.
-- docs/demo.html: an interactive page with stock look-through and the volatility surface and the live forward test.
-- results/pilot.md: a first pass with prices implied by fund filings.
-- results/preregistration.md: every question the project will answer written before any test window number existed.
-- forward/equity: frozen out of sample equity scores that are scored when the labels arrive.
-- forward/: live funding forecasts for OKX perpetuals written and hashed before each settlement and scored afterward.
-- A results page is built from these files by scripts/build_site.py into docs/index.html.
-
-A bug worth knowing about: an early version of the return alignment had a sign error that paired signals with past returns. The result looked spectacular and was wrong. Return alignment now has unit tests that fail on that error.
 
 ## Reproducing
 
 ```
 make setup
-python scripts/fetch_binance.py --root data/crypto/binance
-python scripts/run_c1.py --root data/crypto/binance --out results/c1_funding_carry.md
-python scripts/build_from_mirror.py --src data/raw/nport_hf --out data/warehouse
-python scripts/fetch_prices.py --warehouse data/warehouse --out data/raw/prices_hf
-python scripts/make_study_frame.py --warehouse data/warehouse --prices data/raw/prices_hf
-python scripts/run_ladder.py --frame data/warehouse/study_frame.parquet --out results/ladder.md
+python scripts/fetch_klines_1m.py && python scripts/make_rv.py && python scripts/eval_vol.py
+python scripts/train_vol_deep.py            # or scripts/kaggle_vol.py for the free Kaggle GPU
+python scripts/m1_download.py && python scripts/m1_build.py && python scripts/m1_tabular.py && python scripts/m1_deep.py && python scripts/m1_eval.py
+python scripts/run_d1.py
+python scripts/run_desk.py --root data/crypto/binance --model gru --out results/desk_backtest_gru.md
+python scripts/lookahead_audit.py --model qwen2.5:7b --cutoff 2024-01-01 --out results/lookahead_audit.md
+make check
 ```
 
-The N-PORT Parquet mirror is the Hugging Face dataset trader298/sec-nport and the prices come from AYUSHKHAIRE/all-stock-market-data-daily-updates. Both state a CC0 license. Their provenance is third party so treat the equity results as a demonstration.
+## Data and compute
 
-## Running
+All data is free and public with no key: data.binance.vision bulk files checked against their published sha256, the OKX and Deribit public APIs, and for the equity track CC0 mirrors of SEC N-PORT filings and daily prices on Hugging Face. Raw data is never committed. Training used a laptop GPU and the free Kaggle T4. See THIRD_PARTY.md.
 
-```
-make setup     # uv sync
-make check     # ruff, mypy, pytest
-make collect   # one crypto snapshot into data/crypto/raw
-```
+## Limits
 
-## Data
-
-All data comes from free public sources. Raw data is never committed. See THIRD_PARTY.md.
+Every study is one sample with one split. The volatility comparison gives the deep models time of day inputs that the preregistered HAR lacks. Deep hedging is tested in a simulated world. Order flow covers three months of two symbols. None of this is a trading recommendation.
 
 ## License
 
 MIT
-
-## Equity forward test
-
-forward/equity holds frozen scores for the two newest holdings quarters. Each file has a sha256 in forward/equity/ledger.csv and was written before the labels existed. Run python scripts/equity_forward.py score after new prices are downloaded to add the rank information coefficient to forward/equity/scores.csv. The prediction of the preregistered claim U5 is a live rank IC over the first six months that falls inside the 90 percent bootstrap range of the backtest.
