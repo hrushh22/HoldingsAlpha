@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "results/**"
+      - "forward/**"
       - "docs/**"
       - "scripts/build_site.py"
   workflow_dispatch:
@@ -25,6 +26,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - run: python3 scripts/export_forward.py forward docs
       - run: python3 scripts/build_site.py --results results --out docs/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

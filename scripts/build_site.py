@@ -15,6 +15,9 @@ PAGES = [
     ("ladder.md", "Equities: model ladder"),
     ("h1_exploratory.md", "Equities: factor controlled signals"),
     ("pilot.md", "Equities: pilot"),
+    ("u1_transformer.md", "Deep learning: cross-sectional transformer"),
+    ("u2_decision.md", "Portfolios: two-stage versus end-to-end"),
+    ("c2_surface.md", "Crypto: options surface snapshot"),
     ("conformal.md", "Conformal coverage"),
     ("preregistration.md", "Preregistration"),
 ]
@@ -139,7 +142,8 @@ def main() -> None:
         "<h1>HoldingsAlpha results</h1>",
         '<p class="note">These are exploratory results on open data. None of them is a preregistered test and '
         "none is a performance claim. Each page lists its limits. The code and data steps are in the "
-        '<a href="https://github.com/hrushh22/HoldingsAlpha">repository</a>.</p>',
+        '<a href="https://github.com/hrushh22/HoldingsAlpha">repository</a>. Try the '
+        '<a href="demo.html">interactive demo</a>: stock look-through, volatility surface and live forward test.</p>',
     ]
     charts = []
     c1 = a.results / "c1_funding_carry.md"

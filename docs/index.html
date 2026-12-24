@@ -8,7 +8,7 @@ th{background:#eef0f4}.note{background:#fff7e0;border:1px solid #ecd9a0;padding:
 svg{max-width:100%;height:auto}a{color:#1b5fb4}
 @media(prefers-color-scheme:dark){body{background:#14171c;color:#e6e8ec}th{background:#222833}th,td{border-color:#323a49}
 h2{border-color:#323a49}.note{background:#2b2616;border-color:#5a4d22}a{color:#7db3f0}}
-</style></head><body><h1>HoldingsAlpha results</h1><p class="note">These are exploratory results on open data. None of them is a preregistered test and none is a performance claim. Each page lists its limits. The code and data steps are in the <a href="https://github.com/hrushh22/HoldingsAlpha">repository</a>.</p><svg viewBox="0 0 640 260" role="img" aria-label="Carry return by year">
+</style></head><body><h1>HoldingsAlpha results</h1><p class="note">These are exploratory results on open data. None of them is a preregistered test and none is a performance claim. Each page lists its limits. The code and data steps are in the <a href="https://github.com/hrushh22/HoldingsAlpha">repository</a>. Try the <a href="demo.html">interactive demo</a>: stock look-through, volatility surface and live forward test.</p><svg viewBox="0 0 640 260" role="img" aria-label="Carry return by year">
 <line x1="40" x2="600" y1="178.4" y2="178.4" stroke="#888"/>
 <rect x="48.0" y="119.3" width="21.3" height="59.0" fill="#2a6fdb"/>
 <rect x="69.3" y="115.4" width="21.3" height="63.0" fill="#e08a1e"/>
@@ -125,7 +125,33 @@ h2{border-color:#323a49}.note{background:#2b2616;border-color:#5a4d22}a{color:#7
 <tr><td>hhi</td><td>larger half</td><td>25</td><td>-0.0392</td><td>-2.03</td><td>0.32</td><td>-0.0177</td><td>-2.72</td></tr>
 </table>
 <h3>Reading</h3>
-<ul><li>The two change signals from the literature show no reliable relation with next quarter returns.</li><li>The two ownership level signals look stronger but eight signal and universe pairs were tried. A multiple testing bar is about 2.7 and the level signals do not clear it on rank IC.</li><li>Ownership level is close to a size and popularity measure and no controls are applied in this pilot.</li><li>25 quarters is a short sample and prices implied by filings are noisy. Nothing here is a finding.</li><li>The preregistered H1 test uses factor controls and real prices and has not been run.</li></ul></section><section id="conformal-coverage"><h2>Conformal coverage on walk-forward predictions</h2>
+<ul><li>The two change signals from the literature show no reliable relation with next quarter returns.</li><li>The two ownership level signals look stronger but eight signal and universe pairs were tried. A multiple testing bar is about 2.7 and the level signals do not clear it on rank IC.</li><li>Ownership level is close to a size and popularity measure and no controls are applied in this pilot.</li><li>25 quarters is a short sample and prices implied by filings are noisy. Nothing here is a finding.</li><li>The preregistered H1 test uses factor controls and real prices and has not been run.</li></ul></section><section id="portfolios-two-stage-versus-end-to-end"><h2>U2: two-stage versus end-to-end portfolios</h2>
+<p>Both use the same per-stock network on 13 price and holdings features. Two-stage fits the rank of the next return then feeds the forecast to a dollar neutral mean-variance layer. End-to-end trains the network through that layer to maximise the Sharpe ratio of the resulting book. The layer uses a diagonal covariance from trailing volatility and unit gross exposure. Costs are 20 basis points per unit traded. Test quarters 16 from 2022-06-30 to 2026-03-31. Three seeds are averaged. Returns are winsorised to the range -50 percent to 100 percent.</p>
+<table><tr><th>Method</th><th>Gross Sharpe</th><th>Net Sharpe</th><th>Net mean per quarter</th><th>NW t</th><th>Turnover</th><th>Effective names</th></tr>
+<tr><td>two_stage</td><td>0.23</td><td>-0.05</td><td>-0.0004</td><td>-0.15</td><td>1.17</td><td>709</td></tr>
+<tr><td>end_to_end</td><td>1.54</td><td>1.12</td><td>0.0053</td><td>2.18</td><td>0.99</td><td>796</td></tr>
+</table>
+<p>Difference in net return per quarter, end-to-end minus two-stage: mean 0.0057 with Newey-West t 1.47. Alpha against the market and momentum factors compounded to quarters, with Newey-West t:</p>
+<ul><li>two_stage: alpha -0.0086 with t -2.37, market beta 0.18 and momentum beta 0.05 on 16 quarters.</li><li>end_to_end: alpha 0.0024 with t 1.68, market beta 0.06 and momentum beta 0.02 on 16 quarters.</li></ul>
+<p>Trials in the ledger 26. Deflated Sharpe probability of the better method 0.14.</p>
+<h3>Reading</h3>
+<ul><li>Preregistered question: end-to-end beats two-stage on net Sharpe after deflation and on turnover. The point estimates favour end-to-end on both but the deflated Sharpe probability is 0.14 so the claim is not supported at the usual bar. The paired difference has a Newey-West t below 2.</li><li>Sixteen quarters are a short sample so the ranking could reverse with more data.</li><li>Weights scale with the inverse of variance so a book can lean on low volatility names. Effective names and the factor alphas above are the first checks. A survivor tilt in the price data flatters such a book.</li><li>Turnover was not penalised in the training loss. Adding that is the obvious next step.</li></ul></section><section id="crypto-options-surface-snapshot"><h2>C2: BTC options surface from a live Deribit snapshot</h2>
+<p>Snapshot taken when this report was generated. BTC index near 47,415. Points are out of the money mark implied volatilities from the public book summary. Each expiry gets a raw SVI slice. One SSVI surface is fitted across expiries with the sufficient no-arbitrage conditions as constraints.</p>
+<table><tr><th>Expiry</th><th>Days</th><th>Strikes</th><th>SVI RMSE in vol points</th><th>Butterfly violations on the grid</th></tr>
+<tr><td>2026-12-27</td><td>3</td><td>17</td><td>0.42</td><td>0</td></tr>
+<tr><td>2027-01-01</td><td>8</td><td>21</td><td>0.59</td><td>0</td></tr>
+<tr><td>2027-01-08</td><td>15</td><td>16</td><td>0.32</td><td>0</td></tr>
+<tr><td>2027-01-29</td><td>36</td><td>76</td><td>1.30</td><td>0</td></tr>
+<tr><td>2027-02-26</td><td>64</td><td>50</td><td>0.87</td><td>0</td></tr>
+<tr><td>2027-03-26</td><td>92</td><td>66</td><td>0.89</td><td>0</td></tr>
+<tr><td>2027-06-25</td><td>183</td><td>64</td><td>0.41</td><td>0</td></tr>
+<tr><td>2027-09-24</td><td>274</td><td>67</td><td>0.31</td><td>0</td></tr>
+</table>
+<p>SSVI shared parameters: rho -0.387, eta 1.442, gamma 0.500. Mean RMSE across expiries 6.54 vol points against the per-expiry SVI average of 0.64. Calendar spread violations across adjacent SVI slices on the grid: 0 of 427 cells.</p>
+<h3>Variance risk premium reading</h3>
+<p>Surface implied volatility at 30 days 58.6%. DVOL 63.8. Realised volatility over the last 30 days of the downloaded Binance files 49.0%. The files end earlier. Implied minus realised +9.6% but the windows differ. One snapshot proves nothing.</p>
+<h3>Reading</h3>
+<ul><li>This is one live snapshot so it demonstrates the surface tooling and not a trading result.</li><li>SSVI fits worse than per-expiry SVI here because it shares parameters across expiries. In return its conditions rule out butterfly and calendar arbitrage by construction. That is the trade it offers.</li><li>The preregistered C2 question needs many snapshots. The hourly collector is building that history.</li></ul></section><section id="conformal-coverage"><h2>Conformal coverage on walk-forward predictions</h2>
 <p>Target is the raw next quarter stock return with a zero point forecast and the score is the absolute return divided by the stock&#x27;s trailing quarterly volatility. Intervals are the return forecast plus or minus the score quantile times volatility. The target level is 90% coverage. Split conformal freezes its calibration after 4 quarters. Adaptive conformal grows its history and moves its level with step 0.05 using each quarter&#x27;s miss rate. A rank target was also tried and holds coverage trivially because ranks are uniform in every quarter so it cannot test shift.</p>
 <table><tr><th>Year</th><th>Split coverage</th><th>Adaptive coverage</th><th>Split width</th><th>Adaptive width</th></tr>
 <tr><td>2023</td><td>0.852</td><td>0.870</td><td>24.077</td><td>25.990</td></tr>
