@@ -100,3 +100,7 @@ All data comes from free public sources. Raw data is never committed. See THIRD_
 ## License
 
 MIT
+
+## Equity forward test
+
+forward/equity holds frozen scores for the two newest holdings quarters. Each file has a sha256 in forward/equity/ledger.csv and was written before the labels existed. Run python scripts/equity_forward.py score after new prices are downloaded to add the rank information coefficient to forward/equity/scores.csv. The prediction of the preregistered claim U5 is a live rank IC over the first six months that falls inside the 90 percent bootstrap range of the backtest.
