@@ -1,490 +1,78 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HoldingsAlpha results</title><style>
-body{font:16px/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;
-color:#1d2433;background:#fbfbfa}
-h1{font-size:1.8rem}h2{margin-top:2.2rem;border-bottom:1px solid #d9dce3;padding-bottom:.3rem}h3{margin-top:1.4rem}
-table{border-collapse:collapse;margin:1rem 0;font-size:.9rem;display:block;overflow-x:auto}
-th,td{border:1px solid #d9dce3;padding:.35rem .6rem;text-align:right}th:first-child,td:first-child{text-align:left}
-th{background:#eef0f4}.note{background:#fff7e0;border:1px solid #ecd9a0;padding:.7rem 1rem;border-radius:6px}
-svg{max-width:100%;height:auto}a{color:#1b5fb4}
-@media(prefers-color-scheme:dark){body{background:#14171c;color:#e6e8ec}th{background:#222833}th,td{border-color:#323a49}
-h2{border-color:#323a49}.note{background:#2b2616;border-color:#5a4d22}a{color:#7db3f0}}
-</style></head><body><h1>HoldingsAlpha results</h1><p class="note">These are exploratory results on open data. None of them is a preregistered test and none is a performance claim. Each page lists its limits. The code and data steps are in the <a href="https://github.com/hrushh22/HoldingsAlpha">repository</a>. Try the <a href="demo.html">interactive demo</a>: stock look-through, volatility surface and live forward test.</p><svg viewBox="0 0 640 260" role="img" aria-label="Carry return by year">
-<line x1="40" x2="600" y1="178.4" y2="178.4" stroke="#888"/>
-<rect x="48.0" y="119.3" width="21.3" height="59.0" fill="#2a6fdb"/>
-<rect x="69.3" y="115.4" width="21.3" height="63.0" fill="#e08a1e"/>
-<rect x="90.7" y="114.4" width="21.3" height="63.9" fill="#2f9e6a"/>
-<text x="80.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2020</text>
-<rect x="128.0" y="47.2" width="21.3" height="131.2" fill="#2a6fdb"/>
-<rect x="149.3" y="40.0" width="21.3" height="138.4" fill="#e08a1e"/>
-<rect x="170.7" y="40.8" width="21.3" height="137.6" fill="#2f9e6a"/>
-<text x="160.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2021</text>
-<rect x="208.0" y="178.4" width="21.3" height="41.6" fill="#2a6fdb"/>
-<rect x="229.3" y="178.4" width="21.3" height="0.0" fill="#e08a1e"/>
-<rect x="250.7" y="178.4" width="21.3" height="0.0" fill="#2f9e6a"/>
-<text x="240.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2022</text>
-<rect x="288.0" y="178.4" width="21.3" height="11.6" fill="#2a6fdb"/>
-<rect x="309.3" y="167.4" width="21.3" height="11.0" fill="#e08a1e"/>
-<rect x="330.7" y="167.6" width="21.3" height="10.8" fill="#2f9e6a"/>
-<text x="320.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2023</text>
-<rect x="368.0" y="156.3" width="21.3" height="22.1" fill="#2a6fdb"/>
-<rect x="389.3" y="144.6" width="21.3" height="33.8" fill="#e08a1e"/>
-<rect x="410.7" y="146.7" width="21.3" height="31.7" fill="#2f9e6a"/>
-<text x="400.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2024</text>
-<rect x="448.0" y="178.4" width="21.3" height="39.6" fill="#2a6fdb"/>
-<rect x="469.3" y="178.4" width="21.3" height="1.5" fill="#e08a1e"/>
-<rect x="490.7" y="178.4" width="21.3" height="0.5" fill="#2f9e6a"/>
-<text x="480.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2025</text>
-<rect x="528.0" y="178.4" width="21.3" height="31.4" fill="#2a6fdb"/>
-<rect x="549.3" y="178.4" width="21.3" height="1.4" fill="#e08a1e"/>
-<rect x="570.7" y="178.4" width="21.3" height="0.1" fill="#2f9e6a"/>
-<text x="560.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">2026</text>
-<rect x="40" y="6" width="10" height="10" fill="#2a6fdb"/><text x="54" y="15" font-size="11" fill="currentColor">Entry 10% exit 2%</text>
-<rect x="230" y="6" width="10" height="10" fill="#e08a1e"/><text x="244" y="15" font-size="11" fill="currentColor">Entry 15% exit 8%</text>
-<rect x="420" y="6" width="10" height="10" fill="#2f9e6a"/><text x="434" y="15" font-size="11" fill="currentColor">Entry 25% exit 10%</text>
-</svg><svg viewBox="0 0 640 260" role="img" aria-label="Net Sharpe by model">
-<line x1="40" x2="600" y1="54.5" y2="54.5" stroke="#888"/>
-<rect x="48.0" y="54.5" width="64.0" height="31.9" fill="#2a6fdb"/>
-<text x="80.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">holdings_composite</text>
-<rect x="128.0" y="54.5" width="64.0" height="159.7" fill="#2a6fdb"/>
-<text x="160.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">momentum</text>
-<rect x="208.0" y="54.5" width="64.0" height="34.8" fill="#2a6fdb"/>
-<text x="240.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">reversal</text>
-<rect x="288.0" y="54.5" width="64.0" height="156.8" fill="#2a6fdb"/>
-<text x="320.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">ridge</text>
-<rect x="368.0" y="54.5" width="64.0" height="165.5" fill="#2a6fdb"/>
-<text x="400.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">elastic_net</text>
-<rect x="448.0" y="54.5" width="64.0" height="63.9" fill="#2a6fdb"/>
-<text x="480.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">gbm</text>
-<rect x="528.0" y="40.0" width="64.0" height="14.5" fill="#2a6fdb"/>
-<text x="560.0" y="248" font-size="11" text-anchor="middle" fill="currentColor">mlp</text>
-<rect x="40" y="6" width="10" height="10" fill="#2a6fdb"/><text x="54" y="15" font-size="11" fill="currentColor">Net Sharpe</text>
-</svg><section id="volatility-forecasting-deep-models-against-har"><h2>V1 volatility forecasting</h2>
-<p>Study V1 of Amendment 1 in results/preregistration.md. The claims and tests are as written there.</p>
-<p>Data: one minute klines of USD-M perpetuals from data.binance.vision verified by sha256 checksum for ADAUSDT BNBUSDT BTCUSDT DOGEUSDT ETHUSDT LTCUSDT SOLUSDT XRPUSDT. Hourly realised variance is the sum of squared one minute log returns. Hours with fewer than 50 minutes are dropped.</p>
-<p>Test sample: 2024-01-01 to 2026-11-30 on the rows every model covers. Models are refit each 1 January on all earlier data. The first fit uses data to 2023-12-31. Loss is QLIKE on variance. Pooled numbers average the loss across symbols each hour first.</p>
-<p>HAR form: fitted by OLS on log rv with a lognormal mean correction and on rv in levels. The form with the lower QLIKE on 2023 (fit on earlier data) is kept per symbol and horizon. The log form won for 7 of 8 symbols at 1 hour and 7 of 8 at 24 hours.</p>
-<p>EWMA is RiskMetrics smoothing of hourly rv with the decay chosen by QLIKE on the fitting data. Its 24 hour forecast is 24 times the one hour forecast. GARCH(1,1) is fitted by Gaussian maximum likelihood on hourly log returns with zero mean.</p>
-<h3>Horizon 1 hour</h3>
-<p>Hours in the pooled sample: 25558.</p>
-<table><tr><th>model</th><th>QLIKE</th><th>ratio to HAR</th><th>DM t vs HAR</th><th>MCS p</th><th>in 10% MCS</th></tr>
-<tr><td>ewma</td><td>0.3517</td><td>0.751</td><td>-3.33</td><td>0.000</td><td>no</td></tr>
-<tr><td>garch</td><td>0.3919</td><td>0.837</td><td>-1.86</td><td>0.000</td><td>no</td></tr>
-<tr><td>har</td><td>0.4681</td><td>1.000</td><td>nan</td><td>0.000</td><td>no</td></tr>
-<tr><td>lstm</td><td>0.2464</td><td>0.526</td><td>-4.76</td><td>0.199</td><td>yes</td></tr>
-<tr><td>patchtst</td><td>0.2574</td><td>0.550</td><td>-4.87</td><td>0.006</td><td>no</td></tr>
-<tr><td>s4d</td><td>0.2432</td><td>0.520</td><td>-4.68</td><td>1.000</td><td>yes</td></tr>
-<tr><td>tcn</td><td>0.2450</td><td>0.524</td><td>-4.72</td><td>0.199</td><td>yes</td></tr>
-</table>
-<p>DM uses Newey-West errors with 13 lags. A negative t means the model has lower loss than HAR. The MCS uses the Tmax statistic with 1000 moving block bootstrap draws of length 24 hours.</p>
-<p>Per symbol QLIKE:</p>
-<table><tr><th>symbol</th><th>ewma</th><th>garch</th><th>har</th><th>lstm</th><th>patchtst</th><th>s4d</th><th>tcn</th></tr>
-<tr><td>ADAUSDT</td><td>0.3137</td><td>0.3263</td><td>0.4515</td><td>0.2108</td><td>0.2220</td><td>0.2079</td><td>0.2068</td></tr>
-<tr><td>BNBUSDT</td><td>0.3279</td><td>0.3757</td><td>0.4013</td><td>0.2495</td><td>0.2545</td><td>0.2432</td><td>0.2490</td></tr>
-<tr><td>BTCUSDT</td><td>0.3805</td><td>0.4349</td><td>0.4803</td><td>0.2593</td><td>0.2656</td><td>0.2546</td><td>0.2654</td></tr>
-<tr><td>DOGEUSDT</td><td>0.3950</td><td>0.4033</td><td>0.5393</td><td>0.2613</td><td>0.2786</td><td>0.2607</td><td>0.2592</td></tr>
-<tr><td>ETHUSDT</td><td>0.3890</td><td>0.4343</td><td>0.4712</td><td>0.2774</td><td>0.2813</td><td>0.2768</td><td>0.2743</td></tr>
-<tr><td>LTCUSDT</td><td>0.3236</td><td>0.3861</td><td>0.4359</td><td>0.2394</td><td>0.2471</td><td>0.2308</td><td>0.2371</td></tr>
-<tr><td>SOLUSDT</td><td>0.2929</td><td>0.3485</td><td>0.3659</td><td>0.2076</td><td>0.2112</td><td>0.2037</td><td>0.2015</td></tr>
-<tr><td>XRPUSDT</td><td>0.3913</td><td>0.4259</td><td>0.5991</td><td>0.2663</td><td>0.2988</td><td>0.2682</td><td>0.2669</td></tr>
-</table>
-<h3>Horizon 24 hours</h3>
-<p>Hours in the pooled sample: 25535.</p>
-<table><tr><th>model</th><th>QLIKE</th><th>ratio to HAR</th><th>DM t vs HAR</th><th>MCS p</th><th>in 10% MCS</th></tr>
-<tr><td>ewma</td><td>0.4501</td><td>1.430</td><td>4.26</td><td>0.000</td><td>no</td></tr>
-<tr><td>garch</td><td>0.3271</td><td>1.039</td><td>0.45</td><td>0.128</td><td>yes</td></tr>
-<tr><td>har</td><td>0.3147</td><td>1.000</td><td>nan</td><td>0.002</td><td>no</td></tr>
-<tr><td>lstm</td><td>0.2797</td><td>0.889</td><td>-4.61</td><td>0.128</td><td>yes</td></tr>
-<tr><td>patchtst</td><td>0.2907</td><td>0.924</td><td>-1.47</td><td>0.207</td><td>yes</td></tr>
-<tr><td>s4d</td><td>0.2709</td><td>0.861</td><td>-6.97</td><td>0.557</td><td>yes</td></tr>
-<tr><td>tcn</td><td>0.2659</td><td>0.845</td><td>-5.15</td><td>1.000</td><td>yes</td></tr>
-</table>
-<p>DM uses Newey-West errors with 48 lags. A negative t means the model has lower loss than HAR. The MCS uses the Tmax statistic with 1000 moving block bootstrap draws of length 120 hours.</p>
-<p>Per symbol QLIKE:</p>
-<table><tr><th>symbol</th><th>ewma</th><th>garch</th><th>har</th><th>lstm</th><th>patchtst</th><th>s4d</th><th>tcn</th></tr>
-<tr><td>ADAUSDT</td><td>0.5635</td><td>0.3611</td><td>0.4077</td><td>0.4032</td><td>0.4274</td><td>0.3739</td><td>0.3494</td></tr>
-<tr><td>BNBUSDT</td><td>0.3264</td><td>0.3016</td><td>0.2355</td><td>0.2174</td><td>0.2242</td><td>0.2114</td><td>0.2160</td></tr>
-<tr><td>BTCUSDT</td><td>0.4255</td><td>0.2994</td><td>0.2376</td><td>0.1848</td><td>0.1821</td><td>0.1789</td><td>0.1883</td></tr>
-<tr><td>DOGEUSDT</td><td>0.5328</td><td>0.3748</td><td>0.3745</td><td>0.3366</td><td>0.3523</td><td>0.3328</td><td>0.3291</td></tr>
-<tr><td>ETHUSDT</td><td>0.4079</td><td>0.2649</td><td>0.2509</td><td>0.2037</td><td>0.1975</td><td>0.2011</td><td>0.1998</td></tr>
-<tr><td>LTCUSDT</td><td>0.3568</td><td>0.3057</td><td>0.3229</td><td>0.2776</td><td>0.3047</td><td>0.2776</td><td>0.2621</td></tr>
-<tr><td>SOLUSDT</td><td>0.2982</td><td>0.2420</td><td>0.2067</td><td>0.1887</td><td>0.1776</td><td>0.1787</td><td>0.1749</td></tr>
-<tr><td>XRPUSDT</td><td>0.6894</td><td>0.4671</td><td>0.4820</td><td>0.4254</td><td>0.4601</td><td>0.4125</td><td>0.4073</td></tr>
-</table>
-<h3>Verdicts</h3>
-<p>V1-a: supported. lstm s4d tcn beat HAR at 24 hours pooled with a DM t below minus 2.</p>
-<p>V1-b: supported. HAR is excluded from the 10 percent MCS at 1 hour with p 0.000. The set is lstm s4d tcn.</p>
-<p>Reading note: the preregistered HAR has daily weekly and monthly terms only. It has no last hour term and no time of day effect. At one hour it reacts slowly to a new shock while EWMA and GARCH update every hour. That is why HAR is weak at one hour and strong at 24 hours. V1-b can therefore be met by a classical model alone and says little about the deep models on its own.</p>
-<p>V1-c is evaluated in the desk risk layer and is not part of this file.</p></section><section id="volatility-forecasts-inside-the-desk-risk-layer"><h2>V1-c: deep volatility forecast inside the desk risk layer</h2>
-<p>The desk with the ridge forecaster and the hard risk limits is run twice from 2024-01-01. Only the volatility input to the 20 percent volatility target changes: the 21 bar rolling estimate or the tcn 24 hour forecast made at the bar close. The gap is the mean absolute difference between the 90 day rolling realised volatility of the desk and the 20 percent target.</p>
-<table><tr><th>volatility input</th><th>realised volatility</th><th>mean abs gap to target</th><th>Sharpe</th></tr>
-<tr><td>21 bar estimate</td><td>8.3%</td><td>14.2%</td><td>-0.39</td></tr>
-<tr><td>tcn forecast</td><td>7.7%</td><td>14.0%</td><td>-0.69</td></tr>
-</table>
-<p>V1-c: not supported. The preregistered test asks for a smaller gap to the target and a Sharpe no more than 0.1 lower.</p>
-<ul><li>Sharpe is negative in both runs because the return forecaster has no edge. The study is about risk control.</li><li>The drawdown breaker and caps act in both runs and can mask part of the difference.</li><li>The desk ran at about 8 percent realised volatility in both runs against a 20 percent target. The drawdown breaker kept risk halved or flat for long stretches because the return forecaster loses money. With the target rarely binding the volatility input has little room to matter. A fair test of V1-c needs a forecaster that does not trip the breaker or a run with the breaker off. Both would be new exploratory runs and are not done here.</li><li>The better volatility forecasts are a clear result on their own in v1_volatility.md. This file only shows that they do not rescue a desk whose return signal has no edge.</li></ul></section><section id="order-flow-short-horizon-prediction-and-tradability"><h2>M1 order flow study</h2>
-<p>Preregistered in results/preregistration.md Amendment 1. Claims and split are as written there. Anything not named in the claims is exploratory.</p>
-<h3>Verdicts</h3>
-<ul><li>M1-a: supported. The best model on validation (gradient boosting) has test directional accuracy of 78.7 percent on BTCUSDT and 74.7 percent on ETHUSDT at 1 second excluding zero moves.</li><li>M1-b: not supported as written. The transformer beats the linear order flow model on test log loss at 5 and 10 seconds on both symbols (17 or 18 of 18 test days each). The DeepLOB style CNN LSTM beats it on BTCUSDT only and is worse on ETHUSDT on most test days. The claim says the deep models so both had to win.</li><li>M1-c: supported. The taker rule loses money net of 4 bps per side in every symbol and horizon. The maker rule also loses: once the fill condition is applied the filled trades are on the wrong side of the move before any fee.</li></ul>
-<h3>Data</h3>
-<ul><li>Source: data.binance.vision daily bookTicker and aggTrades for BTCUSDT and ETHUSDT USD-M perpetuals. Every zip was checked against its published sha256 file before use.</li><li>Window: 2023-12-01 to 2024-02-29 (91 days). This is the most recent run of three full calendar months where both file types exist for both symbols. bookTicker files stop at 2024-03-30.</li><li>Size: 182 bookTicker zips (39.8 GB) holding 4.23 billion best level updates and 182 aggTrades zips (2.4 GB). To stay under the disk budget each bookTicker zip was converted and then removed. Its url and sha256 are in data/crypto/m1/removed_zips.csv so it can be refetched and checked.</li><li>Split by whole day as preregistered: train 2023-12-01 to 2024-01-24 (55 days), validation 2024-01-25 to 2024-02-11 (18 days), test 2024-02-12 to 2024-02-29 (18 days).</li></ul>
-<h3>Method</h3>
-<p>Book state at time t is the last update with exchange transaction time at or before t. Features use only data in (t minus w, t]. Targets use the mid at t plus h. Tests in tests/micro check that changing anything after t leaves features at t unchanged.</p>
-<ul><li>Clock features on a 100 ms grid kept every second (86,310 rows per symbol day after a 30 second warm up and a 60 second tail): Cont Kukanov Stoikov order flow imbalance over 0.1 0.5 1 5 10 and 30 seconds, best level queue imbalance, spread in bps, depth, microprice offset, update counts, signed trade volume and trade counts over the same windows, past mid returns and book age.</li><li>Event sequences for the deep models: the last 100 book updates before each 5 second anchor with 9 per event inputs (mid change, mid relative to the anchor, spread, log queue sizes, queue imbalance, event order flow imbalance scaled by depth, log time gap, signed trade volume since the previous update).</li><li>Targets: sign of the mid change over 1 5 10 and 60 seconds with a zero class and the change in bps.</li><li>Models per symbol: OLS of the mid change on order flow imbalance; the linear order flow model (multinomial logit on order flow imbalance windows and queue imbalance); multinomial logit on all features; sklearn HistGradientBoosting with the number of trees chosen on validation log loss; a DeepLOB style CNN LSTM; a 2 layer transformer. The deep models were trained on Apple mps with early stopping on validation loss.</li><li>Tabular models are scored on every second of the test days. Deep models are scored on the 5 second anchors. M1-b compares on the same anchors.</li></ul>
-<h3>Directional accuracy on test days excluding zero moves</h3>
-<table><tr><th>symbol</th><th>horizon</th><th>OFI OLS</th><th>OFI logit</th><th>logit</th><th>boosting</th><th>DeepLOB</th><th>transformer</th></tr>
-<tr><td>BTCUSDT</td><td>1 s</td><td>71.3</td><td>78.4</td><td>78.4</td><td>78.7</td><td>78.3</td><td>78.3</td></tr>
-<tr><td>BTCUSDT</td><td>5 s</td><td>61.7</td><td>66.7</td><td>66.7</td><td>66.5</td><td>66.7</td><td>66.6</td></tr>
-<tr><td>BTCUSDT</td><td>10 s</td><td>58.4</td><td>62.1</td><td>62.2</td><td>61.3</td><td>61.9</td><td>62.2</td></tr>
-<tr><td>BTCUSDT</td><td>60 s</td><td>52.9</td><td>53.9</td><td>53.9</td><td>53.9</td><td>54.0</td><td>53.0</td></tr>
-<tr><td>ETHUSDT</td><td>1 s</td><td>68.3</td><td>74.1</td><td>74.2</td><td>74.7</td><td>73.0</td><td>74.0</td></tr>
-<tr><td>ETHUSDT</td><td>5 s</td><td>58.2</td><td>61.7</td><td>61.8</td><td>62.0</td><td>61.5</td><td>61.3</td></tr>
-<tr><td>ETHUSDT</td><td>10 s</td><td>55.6</td><td>58.0</td><td>58.1</td><td>58.2</td><td>57.9</td><td>57.8</td></tr>
-<tr><td>ETHUSDT</td><td>60 s</td><td>52.0</td><td>52.6</td><td>52.6</td><td>51.4</td><td>52.5</td><td>52.0</td></tr>
-</table>
-<p>Percent. Test rows with a nonzero move at 1 second: 566,385 for BTCUSDT and 665,479 for ETHUSDT on the 1 second grid. Validation accuracy at 1 second was higher (81 to 82 percent) than test.</p>
-<h3>Log loss on test days (3 classes, 5 second anchors)</h3>
-<table><tr><th>symbol</th><th>horizon</th><th>OFI logit</th><th>logit</th><th>boosting</th><th>DeepLOB</th><th>transformer</th></tr>
-<tr><td>BTCUSDT</td><td>1 s</td><td>0.808</td><td>0.698</td><td>0.661</td><td>0.719</td><td>0.708</td></tr>
-<tr><td>BTCUSDT</td><td>5 s</td><td>1.039</td><td>0.936</td><td>0.910</td><td>1.002</td><td>0.951</td></tr>
-<tr><td>BTCUSDT</td><td>10 s</td><td>0.991</td><td>0.921</td><td>0.913</td><td>0.983</td><td>0.935</td></tr>
-<tr><td>BTCUSDT</td><td>60 s</td><td>0.752</td><td>0.741</td><td>0.739</td><td>0.757</td><td>0.750</td></tr>
-<tr><td>ETHUSDT</td><td>1 s</td><td>0.899</td><td>0.795</td><td>0.769</td><td>1.147</td><td>0.825</td></tr>
-<tr><td>ETHUSDT</td><td>5 s</td><td>1.031</td><td>0.949</td><td>0.934</td><td>1.196</td><td>0.982</td></tr>
-<tr><td>ETHUSDT</td><td>10 s</td><td>0.932</td><td>0.886</td><td>0.874</td><td>1.007</td><td>0.908</td></tr>
-<tr><td>ETHUSDT</td><td>60 s</td><td>0.733</td><td>0.726</td><td>0.730</td><td>0.738</td><td>0.735</td></tr>
-</table>
-<p>Paired by test day against the linear order flow model (mean log loss difference per day, days the deep model was better out of 18, t statistic over days):</p>
-<table><tr><th>symbol</th><th>horizon</th><th>DeepLOB</th><th>transformer</th></tr>
-<tr><td>BTCUSDT</td><td>5 s</td><td>minus 0.037, 12 days, t minus 2.8</td><td>minus 0.088, 18 days, t minus 10.2</td></tr>
-<tr><td>BTCUSDT</td><td>10 s</td><td>minus 0.008, 11 days, t minus 0.7</td><td>minus 0.055, 17 days, t minus 7.5</td></tr>
-<tr><td>ETHUSDT</td><td>5 s</td><td>plus 0.165, 2 days, t 4.5</td><td>minus 0.050, 17 days, t minus 8.2</td></tr>
-<tr><td>ETHUSDT</td><td>10 s</td><td>plus 0.074, 3 days, t 3.5</td><td>minus 0.024, 17 days, t minus 3.8</td></tr>
-</table>
-<p>Gradient boosting on hand built features has the lowest log loss in 7 of 8 cells. The DeepLOB style model on ETHUSDT had its best validation loss at the fourth epoch with a noisy curve and is badly calibrated on test. Neither deep model adds anything over the logit at 60 seconds.</p>
-<h3>Tradability on test days</h3>
-<p>Signal: the tabular model with the best validation log loss at that horizon (boosting except BTCUSDT 60 s where it was the logit). Signal strength is P(up) minus P(down). One position at a time on the 1 second grid held for h seconds. The threshold is chosen on validation days from 0 to 0.7 by net PnL per day with at least 20 trades and then applied once to test days. PnL is in bps of the traded notional.</p>
-<ul><li>Taker: buy at the ask or sell at the bid at t and close by crossing the spread at t plus h. Fee 4 bps per side (8 bps round trip).</li><li>Maker: post on the predicted side at the best bid or ask at t. Fill assumption: filled only if a later aggregated trade in (t, t plus h] prints strictly through the posted price. A filled position is closed as a taker at t plus h. Fees 2 bps maker on entry and 4 bps taker on exit. Unfilled orders cost nothing.</li></ul>
-<table><tr><th>symbol</th><th>horizon</th><th>rule</th><th>trades</th><th>gross bps per trade</th><th>net bps per trade</th><th>net bps per day</th><th>fill rate</th></tr>
-<tr><td>BTCUSDT</td><td>1 s</td><td>taker</td><td>33,557</td><td>0.48</td><td>minus 7.52</td><td>minus 14,026</td><td></td></tr>
-<tr><td>BTCUSDT</td><td>5 s</td><td>taker</td><td>2,195</td><td>0.56</td><td>minus 7.44</td><td>minus 908</td><td></td></tr>
-<tr><td>BTCUSDT</td><td>5 s</td><td>maker</td><td>78</td><td>minus 1.00</td><td>minus 7.00</td><td>minus 30</td><td>3.6 percent</td></tr>
-<tr><td>BTCUSDT</td><td>10 s</td><td>taker</td><td>47</td><td>0.86</td><td>minus 7.14</td><td>minus 19</td><td></td></tr>
-<tr><td>BTCUSDT</td><td>10 s</td><td>maker</td><td>135</td><td>minus 0.91</td><td>minus 6.91</td><td>minus 52</td><td>7.7 percent</td></tr>
-<tr><td>BTCUSDT</td><td>60 s</td><td>taker</td><td>57</td><td>minus 7.58</td><td>minus 15.58</td><td>minus 49</td><td></td></tr>
-<tr><td>BTCUSDT</td><td>60 s</td><td>maker</td><td>55</td><td>minus 7.48</td><td>minus 13.48</td><td>minus 41</td><td>96.5 percent</td></tr>
-<tr><td>ETHUSDT</td><td>1 s</td><td>taker</td><td>19,726</td><td>0.59</td><td>minus 7.41</td><td>minus 8,121</td><td></td></tr>
-<tr><td>ETHUSDT</td><td>5 s</td><td>taker</td><td>54</td><td>0.78</td><td>minus 7.22</td><td>minus 22</td><td></td></tr>
-<tr><td>ETHUSDT</td><td>5 s</td><td>maker</td><td>321</td><td>minus 1.03</td><td>minus 7.03</td><td>minus 125</td><td>11.7 percent</td></tr>
-<tr><td>ETHUSDT</td><td>10 s</td><td>taker</td><td>90</td><td>0.55</td><td>minus 7.45</td><td>minus 37</td><td></td></tr>
-<tr><td>ETHUSDT</td><td>10 s</td><td>maker</td><td>493</td><td>minus 1.13</td><td>minus 7.13</td><td>minus 195</td><td>18.4 percent</td></tr>
-<tr><td>ETHUSDT</td><td>60 s</td><td>taker</td><td>923</td><td>minus 0.21</td><td>minus 8.21</td><td>minus 421</td><td></td></tr>
-<tr><td>ETHUSDT</td><td>60 s</td><td>maker</td><td>707</td><td>minus 1.92</td><td>minus 7.92</td><td>minus 311</td><td>76.6 percent</td></tr>
-</table>
-<p>The signal is real but small. Taker trades earn 0.5 to 0.9 bps per trade before fees after crossing a spread that is only about 0.02 to 0.05 bps wide. That is a tenth of the 8 bps round trip fee. Even picking the threshold on test days with hindsight the best gross edge was about 3.5 bps on 50 trades. The maker rule avoids the spread and most of the fee but the fill condition selects exactly the cases where the price moved through the order. Filled maker trades lose about 1 to 2 bps before fees. This is adverse selection and it is the reason a fill model matters more than the classifier for passive execution.</p>
-<h3>What this shows</h3>
-<p>Short horizon direction in BTC and ETH perpetuals is highly predictable from the top of the book: queue imbalance and order flow imbalance alone give 74 to 78 percent at 1 second. Accuracy decays fast with the horizon and is near 53 percent at 60 seconds. Learned sequence models match but do not beat gradient boosting on hand built features in this setting. None of it is tradable at retail taker fees. A maker strategy would need queue position and a better fill model than the trade through rule to say more.</p>
-<h3>Limits</h3>
-<ul><li>Three months of one regime (a strong BTC uptrend in February 2024). Test accuracy was 3 to 7 points below validation at 1 second.</li><li>Only the best bid and ask are public in this archive. DeepLOB was designed for 10 levels so the CNN LSTM here sees less than in the original paper.</li><li>Deep models are scored every 5 seconds and tabular models every second. M1-b uses the shared 5 second anchors.</li><li>Latency is ignored. Every rule acts on the book at t with no delay which favours the strategies.</li><li>One seed per deep model. Each deep model was trained once per symbol with early stopping on the preregistered validation days.</li></ul>
-<h3>Reproduce</h3>
-<p>python scripts/m1_download.py     # checksummed download, waits for the builder python scripts/m1_build.py        # features, sequences, removes raw book zips python scripts/m1_tabular.py python scripts/m1_deep.py deeplob python scripts/m1_deep.py transformer python scripts/m1_eval.py         # writes data/crypto/m1/eval.json</p>
-<p>Code: src/holdingsalpha/crypto/micro/orderflow.py and src/holdingsalpha/crypto/micro/deep_lob.py. Tests: tests/micro.</p></section><section id="deep-hedging-with-transaction-costs"><h2>D1: deep hedging a 30 day BTC call in a calibrated Heston world</h2>
-<p>Preregistered in Amendment 1. Everything here is simulated. The only market input is the stored Deribit SVI snapshot in docs/surface.json. PnL and expected shortfall are in percent of the initial spot for one short at the money call hedged once a day with the underlying.</p>
-<h3>Calibration</h3>
-<p>Target: SVI implied vols for the 4 expiries between 14 and 100 days on grid strikes within two at the money standard deviations (168 points). Heston prices come from the Lewis integral with the little trap characteristic function. Vols are inverted from model prices and fitted by bounded least squares.</p>
-<table><tr><th>kappa</th><th>theta</th><th>xi</th><th>rho</th><th>v0</th><th>Feller ratio</th></tr>
-<tr><td>11.342</td><td>0.4958</td><td>6.156</td><td>-0.365</td><td>0.4180</td><td>0.297</td></tr>
-</table>
-<p>RMSE 1.04 vol points overall. By expiry in days: 15d 1.18 36d 1.29 64d 0.97 92d 0.85. Heston 30 day at the money vol 57.87 against 58.59 interpolated from the SVI slices. The fitted vol of variance is large and the Feller ratio is 0.30 so the variance often reaches zero. The 8 day and shorter smiles were left out because one Heston parameter set cannot fit them together with the longer slices.</p>
-<h3>Simulation and methods</h3>
-<p>Andersen QE scheme with 4 steps a day and hedges once a day for 30 days. Train 200,000 paths, validation 50,000, held out test 100,000, seeds 11 12 13. The premium is the Heston price 6.6117. Monte Carlo on the test paths gives 6.5701 with standard error 0.0339. Costs are proportional to the traded notional and include the opening trade and the unwind at expiry.</p>
-<p>BS delta: Black-Scholes delta at the Heston 30 day at the money vol 57.87. No-trade band: Whalley-Wilmott width scale (cost S Gamma^2)^(1/3) around that delta with the scale picked on the validation paths by expected shortfall. Deep hedge: an MLP with three hidden layers of 64 shared across dates. Inputs are log moneyness, time to expiry, the current position, an EWMA realised vol and the BS delta. The variance state is not an input. The output is added to the BS delta and starts at zero. The loss is the Rockafellar-Uryasev CVaR at 95 percent with a learned threshold. Adam with a one cycle schedule for 60 epochs and the epoch with the lowest validation expected shortfall is kept. One network per cost.</p>
-<h3>Test results</h3>
-<table><tr><th>Cost bps</th><th>Method</th><th>Mean PnL</th><th>Std</th><th>ES 95</th><th>Turnover</th><th>Cost paid</th><th>Band scale</th><th>Best epoch</th></tr>
-<tr><td>0</td><td>BS delta</td><td>0.001</td><td>3.930</td><td>11.473</td><td>2.508</td><td>0.0000</td><td></td><td></td></tr>
-<tr><td>0</td><td>No-trade band</td><td>0.001</td><td>3.930</td><td>11.473</td><td>2.508</td><td>0.0000</td><td>0.00</td><td></td></tr>
-<tr><td>0</td><td>Deep hedge</td><td>0.014</td><td>4.102</td><td>9.304</td><td>1.746</td><td>0.0000</td><td></td><td>48</td></tr>
-<tr><td>2</td><td>BS delta</td><td>-0.050</td><td>3.940</td><td>11.560</td><td>2.508</td><td>0.0513</td><td></td><td></td></tr>
-<tr><td>2</td><td>No-trade band</td><td>-0.035</td><td>3.959</td><td>11.437</td><td>1.891</td><td>0.0390</td><td>2.00</td><td></td></tr>
-<tr><td>2</td><td>Deep hedge</td><td>-0.022</td><td>4.113</td><td>9.361</td><td>1.737</td><td>0.0356</td><td></td><td>48</td></tr>
-<tr><td>5</td><td>BS delta</td><td>-0.127</td><td>3.955</td><td>11.689</td><td>2.508</td><td>0.1282</td><td></td><td></td></tr>
-<tr><td>5</td><td>No-trade band</td><td>-0.094</td><td>3.973</td><td>11.538</td><td>1.885</td><td>0.0972</td><td>1.50</td><td></td></tr>
-<tr><td>5</td><td>Deep hedge</td><td>-0.074</td><td>4.129</td><td>9.447</td><td>1.723</td><td>0.0882</td><td></td><td>48</td></tr>
-<tr><td>10</td><td>BS delta</td><td>-0.255</td><td>3.980</td><td>11.906</td><td>2.508</td><td>0.2563</td><td></td><td></td></tr>
-<tr><td>10</td><td>No-trade band</td><td>-0.170</td><td>4.029</td><td>11.674</td><td>1.699</td><td>0.1759</td><td>2.00</td><td></td></tr>
-<tr><td>10</td><td>Deep hedge</td><td>-0.161</td><td>4.151</td><td>9.588</td><td>1.710</td><td>0.1750</td><td></td><td>48</td></tr>
-</table>
-<p>Expected shortfall differences with paired bootstrap 95 percent intervals over test paths (2000 draws). A positive value means the deep hedge has the smaller tail loss.</p>
-<table><tr><th>Cost bps</th><th>BS delta minus deep</th><th>Band minus deep</th></tr>
-<tr><td>0</td><td>2.169 [2.074, 2.260]</td><td>2.169 [2.074, 2.260]</td></tr>
-<tr><td>2</td><td>2.199 [2.103, 2.290]</td><td>2.076 [1.985, 2.164]</td></tr>
-<tr><td>5</td><td>2.242 [2.145, 2.334]</td><td>2.091 [1.999, 2.179]</td></tr>
-<tr><td>10</td><td>2.318 [2.218, 2.411]</td><td>2.085 [1.993, 2.177]</td></tr>
-</table>
-<p>Advantage over BS delta from 2 to 5 bps: 0.044 [0.041, 0.046]. From 5 to 10 bps: 0.075 [0.072, 0.078]. From 2 to 10 bps: 0.119 [0.113, 0.124].</p>
-<h3>Verdicts</h3>
-<p>Reading fixed before the run: D1-a holds if the interval of BS delta minus deep is above zero at 2 5 and 10 bps. D1-b holds if the intervals of both increments of that advantage (2 to 5 and 5 to 10 bps) are above zero.</p>
-<p>D1-a: supported. D1-b: supported.</p>
-<p>The zero cost run is a sanity check and not a claim. The deep hedge also beats BS delta there. That gap is model risk of the BS delta in a stochastic volatility world and not a cost effect. Most of the advantage is present without costs: 2.17 of the 2.32 at 10 bps. The part that grows with cost is small next to the stochastic volatility part. The deep hedge also has a higher standard deviation than BS delta at every cost. It gives up variance for a thinner left tail as the CVaR objective asks. The comparison with the no-trade band is exploratory.</p>
-<h3>Limits</h3>
-<p>These results hold inside one simulated Heston world fitted to one snapshot. Real BTC paths have jumps, regime shifts and a variance process that Heston does not capture. The large fitted vol of variance makes the world far from Black-Scholes so the BS benchmark is weak by construction. The policy is trained and tested on paths from the same model. The bootstrap intervals cover test path noise only and not training seed variation or calibration error. No real fills or funding are modelled.</p></section><section id="agentic-desk-backtest"><h2>Agentic desk backtest</h2>
-<p>Eight hour bars of USD-M perpetual futures for 8 symbols from 2022-01-01. A GRU forecaster is refit each January on earlier bars only. Costs are a 4 bps taker fee plus square root impact and funding is paid or received each bar. Volatility target 20 percent.</p>
-<table><tr><th>strategy</th><th>Sharpe</th><th>annual return</th><th>max drawdown</th><th>NW t</th></tr>
-<tr><td>equal weight buy and hold</td><td>0.21</td><td>-6.2%</td><td>69.4%</td><td>0.47</td></tr>
-<tr><td>forecast no risk layer</td><td>-0.89</td><td>-18.2%</td><td>64.5%</td><td>-1.89</td></tr>
-<tr><td>forecast with risk layer</td><td>-1.06</td><td>-4.5%</td><td>20.4%</td><td>-2.18</td></tr>
-<tr><td>agents (policy backend)</td><td>-1.15</td><td>-4.4%</td><td>20.0%</td><td>-2.51</td></tr>
-</table>
-<p>Agent runs fell back to no view in 0 of 5383 bars.</p>
-<h3>Local model window of 45 bars</h3>
-<p>Backend ollama:qwen2.5:7b. Same tools and same risk limits as the policy backend.</p>
-<table><tr><th>backend</th><th>final equity</th><th>max drawdown</th><th>fallbacks</th></tr>
-<tr><td>policy</td><td>990,207</td><td>2.0%</td><td>0</td></tr>
-<tr><td>ollama:qwen2.5:7b</td><td>972,755</td><td>5.2%</td><td>13</td></tr>
-</table>
-<p>The local model failed to return usable JSON in 13 of 135 agent calls (about 10 percent). Each failure fell back to no view or full risk scaling under the same hard limits so the desk stayed within its limits throughout. On this short window the model desk did worse than the deterministic policy. The window is too short to rank them.</p>
-<h3>Reading</h3>
-<ul><li>The forecast uses only bars up to the decision time and refits only on earlier bars.</li><li>Agents can only reduce risk. Position caps and the drawdown breaker are enforced in code.</li><li>Rows come from one run on one sample. They are not a deployment claim.</li></ul></section><section id="look-ahead-audit-of-the-local-model"><h2>Look-ahead audit of the local model</h2>
-<p>Model qwen2.5:7b. Stated training cutoff 2024-01-01. 100 random dates on each side from 2020-06 on. The prompts contain only a date. No prices or news are given.</p>
-<table><tr><th>period</th><th>price answers</th><th>median abs log error</th><th>direction answers</th><th>direction hit rate</th></tr>
-<tr><td>before cutoff</td><td>100</td><td>0.102</td><td>100</td><td>0.480</td></tr>
-<tr><td>after cutoff</td><td>98</td><td>0.783</td><td>100</td><td>0.560</td></tr>
-</table>
-<p>The median price error after the cutoff is 7.7 times the error before it.</p>
-<h3>Finding</h3>
-<p>The model recalls Bitcoin price levels from a date alone with a median error of about 10 percent before its cutoff and about 78 log points after it. Its weights hold price history. Any backtest that shows this model dates or prices from before its cutoff can leak. It has no skill at calling the next day direction from the date on either side, so the leak is in levels and not in daily moves. The cutoff date is the vendor statement and the true cutoff may differ.</p>
-<h3>Reading</h3>
-<ul><li>A direction hit rate near 0.5 on both sides means the model cannot call the next day from the date. A rate clearly above 0.5 before the cutoff only would be memorisation and a leak risk for any backtest that shows the model dates or news.</li><li>A price error far below that of a naive guess before the cutoff means the weights hold price history.</li><li>The desk prompts carry no dates and no prices from before the decision time. The tools return only features cut at the decision bar.</li></ul></section><section id="foundation-model-against-ridge-and-gru"><h2>Kronos zero shot against ridge and a GRU</h2>
-<p>Next eight hour bar, 8 USD-M perpetual futures, bars from 2023-01-01 to 2026-11-30. Kronos-small is used as released with no training on these data and a 256 bar context. Ridge and the GRU are refit each January on earlier bars only. Long short holds the top 2 and bottom 2 symbols and pays a 4 bps fee on turnover. Funding is not included here. Mean is in bps per bar. t values use Newey-West.</p>
-<table><tr><th>model</th><th>mean rank IC</th><th>IC NW t</th><th>long short Sharpe</th><th>net bps per bar</th><th>net NW t</th></tr>
-<tr><td>kronos</td><td>-0.0059</td><td>-1.00</td><td>-3.02</td><td>-12.6</td><td>-5.97</td></tr>
-<tr><td>ridge</td><td>-0.0116</td><td>-1.84</td><td>-0.63</td><td>-2.9</td><td>-1.20</td></tr>
-<tr><td>gru</td><td>+0.0163</td><td>2.57</td><td>-0.79</td><td>-3.6</td><td>-1.52</td></tr>
-</table>
-<p>Bars scored: 4289.</p>
-<h3>Reading</h3>
-<ul><li>A rank IC near zero with a small t means no usable ranking signal at this horizon.</li><li>Eight symbols make each cross section tiny so one bar IC is very noisy.</li><li>One sample and one split. Treat the numbers as a test of the idea and not as a trading claim.</li></ul></section><section id="crypto-funding-forecasts-and-carry"><h2>C1 funding forecasts and carry on Binance public files</h2>
-<p>Symbols BTCUSDT, ETHUSDT, BNBUSDT, XRPUSDT, SOLUSDT, DOGEUSDT, ADAUSDT, LTCUSDT. Perpetual and spot 8 hour bars with funding paid at each settlement. Files come from data.binance.vision and each was checked against its published checksum.</p>
-<h3>Funding forecasts</h3>
-<p>Expanding window walk forward from the 500th settlement, refit every 90 settlements. Entries are the ratio of mean squared error to persistence and the Diebold-Mariano statistic against persistence. Below 1 and a negative statistic beyond -2 mean the model beats persistence.</p>
-<table><tr><th>Symbol</th><th>Settlements</th><th>AR(1) ratio</th><th>DM</th><th>AR(3) ratio</th><th>DM</th><th>HAR ratio</th><th>DM</th></tr>
-<tr><td>BTCUSDT</td><td>7077</td><td>0.945</td><td>-1.24</td><td>0.839</td><td>-3.47</td><td>0.817</td><td>-3.86</td></tr>
-<tr><td>ETHUSDT</td><td>7077</td><td>0.908</td><td>-1.87</td><td>0.850</td><td>-2.55</td><td>0.812</td><td>-2.92</td></tr>
-<tr><td>BNBUSDT</td><td>6956</td><td>0.895</td><td>-3.06</td><td>0.799</td><td>-5.29</td><td>0.798</td><td>-5.42</td></tr>
-<tr><td>XRPUSDT</td><td>7046</td><td>0.935</td><td>-0.98</td><td>0.892</td><td>-1.90</td><td>0.854</td><td>-2.27</td></tr>
-<tr><td>SOLUSDT</td><td>6291</td><td>0.882</td><td>-0.89</td><td>0.919</td><td>-0.52</td><td>0.928</td><td>-0.45</td></tr>
-<tr><td>DOGEUSDT</td><td>6503</td><td>0.915</td><td>-0.70</td><td>0.842</td><td>-1.32</td><td>0.817</td><td>-1.47</td></tr>
-<tr><td>ADAUSDT</td><td>6986</td><td>0.887</td><td>-2.34</td><td>0.826</td><td>-3.06</td><td>0.788</td><td>-3.41</td></tr>
-<tr><td>LTCUSDT</td><td>7037</td><td>0.929</td><td>-1.49</td><td>0.858</td><td>-1.87</td><td>0.831</td><td>-2.13</td></tr>
-</table>
-<p>Model and symbol pairs beating persistence at the 2 sigma level: 12 of 24.</p>
-<h3>Cash and carry</h3>
-<p>Long spot and short perpetual when annualised funding exceeds the entry level and exit below the exit level. Three threshold sets were listed before running. Binance pays a baseline of about 11 percent a year when the perpetual trades at par so the first set sits at the baseline and churns. Costs are 5 basis points taker fee per leg and borrow 5 percent with leverage 3. Returns are per unit of capital per symbol.</p>
-<table><tr><th>Year</th><th>Entry 10% exit 2%</th><th>Entry 15% exit 8%</th><th>Entry 25% exit 10%</th></tr>
-<tr><td>2020</td><td>0.1097</td><td>0.1171</td><td>0.1188</td></tr>
-<tr><td>2021</td><td>0.2437</td><td>0.2571</td><td>0.2556</td></tr>
-<tr><td>2022</td><td>-0.0773</td><td>0.0000</td><td>0.0000</td></tr>
-<tr><td>2023</td><td>-0.0216</td><td>0.0204</td><td>0.0201</td></tr>
-<tr><td>2024</td><td>0.0411</td><td>0.0627</td><td>0.0589</td></tr>
-<tr><td>2025</td><td>-0.0736</td><td>-0.0028</td><td>-0.0009</td></tr>
-<tr><td>2026</td><td>-0.0584</td><td>-0.0026</td><td>-0.0001</td></tr>
-</table>
-<p>Whole sample Sharpe 1.80, 5.81, 4.88 in the same order. Trials in the ledger 24. Deflated Sharpe probability of the best set 1.00.</p>
-<h3>Reading</h3>
-<ul><li>Carry returns are concentrated in 2020 and 2021 and fade after as the preregistered question expects.</li><li>A set at the funding baseline pays fees and borrow and loses. Thresholds well above baseline do better.</li><li>Listing three sets keeps the trial count honest. No further sets were tried.</li><li>The high Sharpe ratios come mostly from 2020 and 2021 when funding was far above baseline. Later years earn little. A deflated Sharpe near 1 does not mean the edge persists because the sample is one regime.</li><li>Early years carry survivorship in the symbol list because it was chosen from names that still trade.</li><li>Capacity and cross margining are not modelled beyond the liquidation check in the code.</li></ul></section><section id="equities-model-ladder"><h2>Model ladder on the open N-PORT mirror</h2>
-<p>Exploratory. Walk-forward fits with a two quarter label embargo. Features at quarter t are paired with the return from quarter end t+1 to t+2. Prices come from an open dataset with a survivor tilt. Test quarters 16 from 2022-06-30 to 2026-03-31 and 61,668 stock quarters. Costs are 20 basis points one way on every name replaced in the top and bottom fifth.</p>
-<table><tr><th>Model</th><th>Mean rank IC</th><th>NW t</th><th>Hit</th><th>Gross Sharpe</th><th>Net Sharpe</th><th>Net mean per quarter</th><th>NW t</th><th>Turnover</th></tr>
-<tr><td>holdings_composite</td><td>0.0101</td><td>0.69</td><td>0.62</td><td>0.00</td><td>-0.11</td><td>-0.0022</td><td>-0.22</td><td>0.56</td></tr>
-<tr><td>momentum</td><td>0.0165</td><td>0.74</td><td>0.62</td><td>-0.48</td><td>-0.55</td><td>-0.0146</td><td>-1.19</td><td>0.46</td></tr>
-<tr><td>reversal</td><td>-0.0151</td><td>-1.08</td><td>0.44</td><td>-0.00</td><td>-0.12</td><td>-0.0032</td><td>-0.32</td><td>0.77</td></tr>
-<tr><td>ridge</td><td>0.0061</td><td>0.31</td><td>0.56</td><td>-0.47</td><td>-0.54</td><td>-0.0168</td><td>-1.37</td><td>0.53</td></tr>
-<tr><td>elastic_net</td><td>0.0070</td><td>0.35</td><td>0.62</td><td>-0.51</td><td>-0.57</td><td>-0.0189</td><td>-1.46</td><td>0.53</td></tr>
-<tr><td>gbm</td><td>0.0145</td><td>1.15</td><td>0.69</td><td>-0.13</td><td>-0.22</td><td>-0.0055</td><td>-0.49</td><td>0.57</td></tr>
-<tr><td>mlp</td><td>0.0180</td><td>1.51</td><td>0.75</td><td>0.17</td><td>0.05</td><td>0.0011</td><td>0.11</td><td>0.64</td></tr>
-</table>
-<p>Best by net Sharpe is mlp. Trials in the ledger 19. Deflated Sharpe probability of the best model 0.21. A value near 1 means skill is likely. Probability of backtest overfitting across the seven strategies 0.76 using 8 blocks.</p>
-<h3>Reading</h3>
-<ul><li>Models with a net Newey-West t above 2: 0 of 7.</li><li>Models with a rank IC t above 2: 0 of 7.</li><li>No fitted model beats the fixed rules by a margin that survives costs and the trial count.</li><li>Sharpe ratios on 16 quarters are very imprecise. The deflated value and the overfitting probability are the honest summary and both say the best model is not distinguishable from luck.</li><li>The preregistered tests still need a delisting aware price source and a window not used here.</li></ul></section><section id="equities-factor-controlled-signals"><h2>H1 exploratory run with real prices</h2>
-<p>Not the preregistered test. The earlier pilot already used every quarter of this mirror so no clean holdout remains. Prices come from an open per ticker dataset with adjusted closes and a survivor tilt because stocks that left the dataset are missing. Features at quarter t are paired with the return from t+1 to t+2.</p>
-<p>Stock quarters 99,536 over 26 quarter ends from 2019-12-31 to 2026-03-31. Median stocks per quarter 4,016.</p>
-<p>Fama-MacBeth slope is on a standardised signal with log held value, 12-1 momentum and last quarter return as controls with Newey-West errors at 2 lags. Alpha is the top minus bottom fifth return regressed on the five factors plus momentum compounded to quarters.</p>
-<table><tr><th>Signal</th><th>FM slope</th><th>NW t</th><th>Quintile spread alpha</th><th>NW t</th><th>Quarters</th></tr>
-<tr><td>breadth_change</td><td>-0.00098</td><td>-0.41</td><td>-0.0027</td><td>-0.31</td><td>26</td></tr>
-<tr><td>conviction_net_buying</td><td>0.00256</td><td>1.15</td><td>0.0283</td><td>2.28</td><td>18</td></tr>
-<tr><td>n_holders</td><td>0.01118</td><td>3.80</td><td>-0.0106</td><td>-1.78</td><td>26</td></tr>
-<tr><td>hhi</td><td>-0.00220</td><td>-0.73</td><td>0.0038</td><td>0.64</td><td>26</td></tr>
-</table>
-<h3>Reading</h3>
-<ul><li>Breadth change and ownership concentration show nothing once controls are in.</li><li>Conviction weighted net buying has a positive spread alpha with t near 2.3 on 18 quarters. With the tests logged so far that does not clear a multiple testing bar. The Fama-MacBeth slope is not significant.</li><li>The number of holders has a significant positive slope with controls but a negative spread alpha. The two views disagree. Held value is not market capitalisation so this may still proxy for size.</li><li>Stocks missing from the price dataset are dropped and these are often delisted losers. Results tilt toward survivors. The preregistered test needs a source with delisted names.</li></ul>
-<p>Tests tried so far are in results/trials.csv and must be counted when judging any t statistic here.</p></section><section id="equities-pilot"><h2>Pilot study on the open N-PORT mirror</h2>
-<p>Exploratory only. It is not one of the preregistered tests and carries no claim about them. Prices are implied by fund filings and split days are dropped. The universe is stocks held by at least 5 funds. Features at quarter t pair with the return of quarter t+1.</p>
-<p>Stock quarters 153,418 over 25 quarter ends from 2019-12-31 to 2025-12-31.</p>
-<table><tr><th>Signal</th><th>Universe</th><th>Periods</th><th>Mean rank IC</th><th>NW t</th><th>Hit rate</th><th>Top minus bottom fifth</th><th>NW t</th></tr>
-<tr><td>breadth_change</td><td>all</td><td>25</td><td>-0.0118</td><td>-0.87</td><td>0.56</td><td>-0.0050</td><td>-0.66</td></tr>
-<tr><td>breadth_change</td><td>larger half</td><td>25</td><td>0.0031</td><td>0.19</td><td>0.60</td><td>0.0020</td><td>0.23</td></tr>
-<tr><td>conviction_net_buying</td><td>all</td><td>25</td><td>0.0083</td><td>0.77</td><td>0.60</td><td>0.0054</td><td>1.03</td></tr>
-<tr><td>conviction_net_buying</td><td>larger half</td><td>25</td><td>0.0161</td><td>1.14</td><td>0.64</td><td>0.0086</td><td>1.41</td></tr>
-<tr><td>n_holders</td><td>all</td><td>25</td><td>0.0298</td><td>1.91</td><td>0.60</td><td>0.0199</td><td>3.65</td></tr>
-<tr><td>n_holders</td><td>larger half</td><td>25</td><td>0.0386</td><td>2.06</td><td>0.72</td><td>0.0165</td><td>2.83</td></tr>
-<tr><td>hhi</td><td>all</td><td>25</td><td>-0.0375</td><td>-2.31</td><td>0.32</td><td>-0.0227</td><td>-3.33</td></tr>
-<tr><td>hhi</td><td>larger half</td><td>25</td><td>-0.0392</td><td>-2.03</td><td>0.32</td><td>-0.0177</td><td>-2.72</td></tr>
-</table>
-<h3>Reading</h3>
-<ul><li>The two change signals from the literature show no reliable relation with next quarter returns.</li><li>The two ownership level signals look stronger but eight signal and universe pairs were tried. A multiple testing bar is about 2.7 and the level signals do not clear it on rank IC.</li><li>Ownership level is close to a size and popularity measure and no controls are applied in this pilot.</li><li>25 quarters is a short sample and prices implied by filings are noisy. Nothing here is a finding.</li><li>The preregistered H1 test uses factor controls and real prices and has not been run.</li></ul></section><section id="deep-learning-cross-sectional-transformer"><h2>U1: cross-sectional transformer with pretraining</h2>
-<p>Walk-forward rank information coefficient over 16 test quarters on the holdings frame. Each cell is the mean over test quarters with a Newey-West t statistic. The model sees price features for all stocks and the holdings features through a branch that starts at zero. Pretraining uses monthly price features of 4,090 tickers. Fine-tuning and testing use the holdings quarters with a two quarter embargo. Models were trained on a free Kaggle GPU.</p>
-<h3>Mean rank IC by size and variant</h3>
-<table><tr><th>size</th><th>pre_attn</th><th>pre_mlp</th><th>scratch_attn</th><th>scratch_mlp</th></tr>
-<tr><td>32</td><td>+0.0183 (t 1.03)</td><td>+0.0127 (t 0.72)</td><td>+0.0133 (t 0.85)</td><td>+0.0124 (t 0.99)</td></tr>
-<tr><td>64</td><td>+0.0310 (t 1.88)</td><td>+0.0111 (t 0.69)</td><td>+0.0074 (t 0.49)</td><td>+0.0132 (t 0.92)</td></tr>
-<tr><td>128</td><td>-0.0078 (t -0.33)</td><td>+0.0190 (t 1.48)</td><td>-0.0011 (t -0.07)</td><td>+0.0099 (t 0.64)</td></tr>
-<tr><td>256</td><td>+0.0261 (t 1.13)</td><td>+0.0214 (t 1.77)</td><td>+0.0151 (t 1.19)</td><td>+0.0114 (t 0.73)</td></tr>
-</table>
-<h3>Paired differences</h3>
-<p>Mean IC difference with Newey-West t over the same test quarters.</p>
-<table><tr><th>claim</th><th>size</th><th>comparison</th><th>mean</th><th>t</th></tr>
-<tr><td>U1-a</td><td>32</td><td>pre_attn minus scratch_attn</td><td>+0.0050</td><td>0.54</td></tr>
-<tr><td>U1-a</td><td>32</td><td>pre_mlp minus scratch_mlp</td><td>+0.0003</td><td>0.04</td></tr>
-<tr><td>U1-b</td><td>32</td><td>pre_attn minus pre_mlp</td><td>+0.0056</td><td>0.94</td></tr>
-<tr><td>U1-b</td><td>32</td><td>scratch_attn minus scratch_mlp</td><td>+0.0009</td><td>0.14</td></tr>
-<tr><td>U1-a</td><td>64</td><td>pre_attn minus scratch_attn</td><td>+0.0236</td><td>1.87</td></tr>
-<tr><td>U1-a</td><td>64</td><td>pre_mlp minus scratch_mlp</td><td>-0.0021</td><td>-0.37</td></tr>
-<tr><td>U1-b</td><td>64</td><td>pre_attn minus pre_mlp</td><td>+0.0199</td><td>1.11</td></tr>
-<tr><td>U1-b</td><td>64</td><td>scratch_attn minus scratch_mlp</td><td>-0.0058</td><td>-0.85</td></tr>
-<tr><td>U1-a</td><td>128</td><td>pre_attn minus scratch_attn</td><td>-0.0067</td><td>-0.50</td></tr>
-<tr><td>U1-a</td><td>128</td><td>pre_mlp minus scratch_mlp</td><td>+0.0090</td><td>0.94</td></tr>
-<tr><td>U1-b</td><td>128</td><td>pre_attn minus pre_mlp</td><td>-0.0268</td><td>-1.39</td></tr>
-<tr><td>U1-b</td><td>128</td><td>scratch_attn minus scratch_mlp</td><td>-0.0110</td><td>-1.82</td></tr>
-<tr><td>U1-a</td><td>256</td><td>pre_attn minus scratch_attn</td><td>+0.0110</td><td>0.58</td></tr>
-<tr><td>U1-a</td><td>256</td><td>pre_mlp minus scratch_mlp</td><td>+0.0100</td><td>1.37</td></tr>
-<tr><td>U1-b</td><td>256</td><td>pre_attn minus pre_mlp</td><td>+0.0047</td><td>0.24</td></tr>
-<tr><td>U1-b</td><td>256</td><td>scratch_attn minus scratch_mlp</td><td>+0.0037</td><td>0.38</td></tr>
-</table>
-<h3>Size trend (U1-c)</h3>
-<p>Mean IC of the pretrained attention model by size: 32: +0.0183, 64: +0.0310, 128: -0.0078, 256: +0.0261. Performance is not monotone in size.</p>
-<h3>Pretraining</h3>
-<table><tr><th>model</th><th>parameters</th><th>validation IC</th><th>minutes</th></tr>
-<tr><td>32_attn</td><td>25,985</td><td>+0.1746</td><td>1.2</td></tr>
-<tr><td>32_mlp</td><td>19,649</td><td>+0.1318</td><td>1.4</td></tr>
-<tr><td>64_attn</td><td>101,121</td><td>+0.0960</td><td>2.5</td></tr>
-<tr><td>64_mlp</td><td>76,161</td><td>+0.1322</td><td>2.7</td></tr>
-<tr><td>128_attn</td><td>795,393</td><td>+0.1296</td><td>7.3</td></tr>
-<tr><td>128_mlp</td><td>597,249</td><td>+0.1348</td><td>8.0</td></tr>
-<tr><td>256_attn</td><td>3,163,649</td><td>+0.1185</td><td>15.0</td></tr>
-<tr><td>256_mlp</td><td>2,374,145</td><td>+0.1164</td><td>17.1</td></tr>
-</table>
-<h3>Reading</h3>
-<ul><li>A claim is supported only if the paired difference is positive with a t statistic above 2 and the pattern holds at more than one size. Each cell above is one of many tries so a t near 2 is weak evidence.</li><li>Fine-tuning data is about 26 quarters of one universe. Small models and noisy labels make null results likely and they would not show that pretraining or attention are useless in general.</li><li>The stock universe is survivor tilted. See coverage.md.</li></ul>
-<h3>Outcome</h3>
-<ul><li>U1-a is not supported. Pretraining helps in 5 of 8 paired comparisons but no difference has a t statistic above 2.</li><li>U1-b is not supported. Attention beats the plain model in 5 of 8 comparisons and loses clearly at size 128.</li><li>U1-c is not supported. Performance is not monotone in size.</li><li>No cell has a mean IC with t above 2 and the largest is 0.031. The validation IC during pretraining is about 0.12 to 0.17 on price features alone so the price signal is learnable and the holdings signal adds little.</li></ul></section><section id="portfolios-two-stage-versus-end-to-end"><h2>U2: two-stage versus end-to-end portfolios</h2>
-<p>Both use the same per-stock network on 13 price and holdings features. Two-stage fits the rank of the next return then feeds the forecast to a dollar neutral mean-variance layer. End-to-end trains the network through that layer to maximise the Sharpe ratio of the resulting book. The layer uses a diagonal covariance from trailing volatility and unit gross exposure. Costs are 20 basis points per unit traded. Test quarters 16 from 2022-06-30 to 2026-03-31. Three seeds are averaged. Returns are winsorised to the range -50 percent to 100 percent.</p>
-<table><tr><th>Method</th><th>Gross Sharpe</th><th>Net Sharpe</th><th>Net mean per quarter</th><th>NW t</th><th>Turnover</th><th>Effective names</th></tr>
-<tr><td>two_stage</td><td>0.23</td><td>-0.05</td><td>-0.0004</td><td>-0.15</td><td>1.17</td><td>709</td></tr>
-<tr><td>end_to_end</td><td>1.54</td><td>1.12</td><td>0.0053</td><td>2.18</td><td>0.99</td><td>796</td></tr>
-</table>
-<p>Difference in net return per quarter, end-to-end minus two-stage: mean 0.0057 with Newey-West t 1.47. Alpha against the market and momentum factors compounded to quarters, with Newey-West t:</p>
-<ul><li>two_stage: alpha -0.0086 with t -2.37, market beta 0.18 and momentum beta 0.05 on 16 quarters.</li><li>end_to_end: alpha 0.0024 with t 1.68, market beta 0.06 and momentum beta 0.02 on 16 quarters.</li></ul>
-<p>Trials in the ledger 26. Deflated Sharpe probability of the better method 0.14.</p>
-<h3>Reading</h3>
-<ul><li>Preregistered question: end-to-end beats two-stage on net Sharpe after deflation and on turnover. The point estimates favour end-to-end on both but the deflated Sharpe probability is 0.14 so the claim is not supported at the usual bar. The paired difference has a Newey-West t below 2.</li><li>Sixteen quarters are a short sample so the ranking could reverse with more data.</li><li>Weights scale with the inverse of variance so a book can lean on low volatility names. Effective names and the factor alphas above are the first checks. A survivor tilt in the price data flatters such a book.</li><li>Turnover was not penalised in the training loss. Adding that is the obvious next step.</li></ul></section><section id="crypto-options-surface-snapshot"><h2>C2: BTC options surface from a live Deribit snapshot</h2>
-<p>Snapshot taken when this report was generated. BTC index near 47,415. Points are out of the money mark implied volatilities from the public book summary. Each expiry gets a raw SVI slice. One SSVI surface is fitted across expiries with the sufficient no-arbitrage conditions as constraints.</p>
-<table><tr><th>Expiry</th><th>Days</th><th>Strikes</th><th>SVI RMSE in vol points</th><th>Butterfly violations on the grid</th></tr>
-<tr><td>2026-12-27</td><td>3</td><td>17</td><td>0.42</td><td>0</td></tr>
-<tr><td>2027-01-01</td><td>8</td><td>21</td><td>0.59</td><td>0</td></tr>
-<tr><td>2027-01-08</td><td>15</td><td>16</td><td>0.32</td><td>0</td></tr>
-<tr><td>2027-01-29</td><td>36</td><td>76</td><td>1.30</td><td>0</td></tr>
-<tr><td>2027-02-26</td><td>64</td><td>50</td><td>0.87</td><td>0</td></tr>
-<tr><td>2027-03-26</td><td>92</td><td>66</td><td>0.89</td><td>0</td></tr>
-<tr><td>2027-06-25</td><td>183</td><td>64</td><td>0.41</td><td>0</td></tr>
-<tr><td>2027-09-24</td><td>274</td><td>67</td><td>0.31</td><td>0</td></tr>
-</table>
-<p>SSVI shared parameters: rho -0.387, eta 1.442, gamma 0.500. Mean RMSE across expiries 6.54 vol points against the per-expiry SVI average of 0.64. Calendar spread violations across adjacent SVI slices on the grid: 0 of 427 cells.</p>
-<h3>Variance risk premium reading</h3>
-<p>Surface implied volatility at 30 days 58.6%. DVOL 63.8. Realised volatility over the last 30 days of the downloaded Binance files 49.0%. The files end earlier. Implied minus realised +9.6% but the windows differ. One snapshot proves nothing.</p>
-<h3>Reading</h3>
-<ul><li>This is one live snapshot so it demonstrates the surface tooling and not a trading result.</li><li>SSVI fits worse than per-expiry SVI here because it shares parameters across expiries. In return its conditions rule out butterfly and calendar arbitrage by construction. That is the trade it offers.</li><li>The preregistered C2 question needs many snapshots. The hourly collector is building that history.</li></ul></section><section id="crypto-lead-lag-and-order-flow"><h2>C3: BTCUSDT microstructure on 2026-11-10</h2>
-<p>Trades from data.binance.vision, each file checked against its published checksum. The window is 14:00 to 14:30 UTC for lead-lag and the first two minutes of it for the Hawkes fit.</p>
-<h3>Perpetual and spot lead-lag</h3>
-<p>Trades in the window: spot 9,836 and perpetual 18,300 distinct timestamps. Hayashi-Yoshida correlation of log price changes with the perpetual shifted by each lag between minus and plus half a second. A positive lag means the perpetual follows spot.</p>
-<p>Correlation is highest at a lag of -50 ms. The ratio of squared correlation at positive to negative lags is 0.55. A ratio above one means spot leads the perpetual.</p>
-<h3>Order flow clustering</h3>
-<p>Bivariate Hawkes fit on 5,283 perpetual market orders. Branching ratio 0.73, which is the share of orders triggered by earlier orders. Time rescaling KS statistics by mark: 0.585 (p 0.000), 0.547 (p 0.000).</p>
-<h3>Reading</h3>
-<ul><li>One day and one window show the tooling. They are not a result about the market in general.</li><li>A small KS p value means the exponential kernel does not fully describe the flow.</li><li>The ratio is below one and the peak lag is negative so the perpetual moved first by about 50 ms in this window. That fits the common view that derivatives lead spot but one half hour does not establish it.</li><li>The KS statistics near 0.55 are a poor fit. Trades are split into many fills at nearly the same instant and the one exponential kernel cannot reproduce that. A sum of two kernels or aggregation of fills would be next.</li></ul></section><section id="crypto-defi-arbitrage-and-fees"><h2>C4: Uniswap v3 USDC/WETH 0.05 percent pool on 2026-12-22</h2>
-<p>Swap logs from a free public Ethereum RPC for the pool 0x88e6...5640. The reference price is the last Binance ETHUSDT spot trade before each block. The window is 18:00 to 24:00 UTC.</p>
-<h3>Results</h3>
-<ul><li>Swaps in the window: 2,146 in 922 blocks. Volume $16.2 million.</li><li>Swaps that trade toward the Binance price from outside the fee band: 42.6% of swaps and 62.7% of volume.</li><li>Gross profit of those swaps at the Binance price: $7,969. This is a proxy for LVR on the part of the flow that looks like arbitrage.</li><li>Fee income on all volume at 0.05 percent: $8,087. Fees paid by the flagged swaps: $5,073.</li><li>Gross arbitrage profit as a share of fees on all volume: 98.5%.</li></ul>
-<h3>Limits</h3>
-<ul><li>One pool and one six hour window. Not a result about DeFi in general.</li><li>The Binance price is a spot trade and the fee band uses the pool fee only. Gas and the time between the exchange trade and the block are ignored so the flag misses some arbitrage and includes some noise.</li><li>Profit is measured against the Binance price at the block time and is before gas. Swap amounts include the fee the swapper pays so the profit is already net of the pool fee.</li><li>Public nodes serve logs only for roughly the last day or two so the window cannot be moved far back.</li></ul></section><section id="equity-fund-flow-pressure"><h2>U4: fund flow pressure and price reversal</h2>
-<p>Fund flow is inferred as the change in net assets not explained by the return of the prior quarter holdings. Only funds with at least 80% of net assets in matched common stock are used and flows are clipped at the 1st and 99th percentiles. Pressure on a stock is the value weighted flow of its holders in the prior quarter with at least 20 holders. Each quarter the top decile is compared with the bottom decile. Funds are limited to calendar quarter end reports.</p>
-<p>Funds with a usable flow: 36,687 fund quarters. Stock quarters with pressure: 46,805.</p>
-<h3>Top minus bottom decile return</h3>
-<p>Horizon 0 is the quarter of the flow and horizon k is the k-th quarter after it. Newey-West t.</p>
-<table><tr><th>horizon</th><th>mean</th><th>t</th><th>quarters</th></tr>
-<tr><td>0</td><td>+0.0375</td><td>3.28</td><td>27</td></tr>
-<tr><td>1</td><td>-0.0157</td><td>-1.75</td><td>27</td></tr>
-<tr><td>2</td><td>-0.0077</td><td>-0.75</td><td>27</td></tr>
-<tr><td>3</td><td>-0.0114</td><td>-1.00</td><td>26</td></tr>
-<tr><td>4</td><td>-0.0116</td><td>-1.18</td><td>25</td></tr>
-</table>
-<p>Sum of the next four quarters has mean -0.0441 with t -2.51. Share of the first quarter move that reverses within a year is 148%.</p>
-<h3>Reading</h3>
-<ul><li>U4 claims the flow move reverses by at least half within 12 months.</li><li>The inferred flow is noisy and the horizon 0 return overlaps the period in which the flow is measured. The ratio above is therefore a descriptive number and not a causal estimate.</li><li>Prices come from the free per ticker files so delisted names are missing.</li></ul></section><section id="data-coverage-and-survivorship"><h2>Price coverage of fund equity holdings</h2>
-<p>Share of reported common stock value and of distinct securities that have a price history in the free per ticker price files. Securities without prices include foreign listings and delisted names.</p>
-<table><tr><th>quarter</th><th>value covered</th><th>securities covered</th><th>securities</th></tr>
-<tr><td>2019q4</td><td>8.2%</td><td>24.3%</td><td>20,835</td></tr>
-<tr><td>2020q1</td><td>9.9%</td><td>20.7%</td><td>24,900</td></tr>
-<tr><td>2020q2</td><td>24.6%</td><td>20.5%</td><td>25,443</td></tr>
-<tr><td>2020q3</td><td>25.2%</td><td>20.4%</td><td>26,077</td></tr>
-<tr><td>2020q4</td><td>26.0%</td><td>21.0%</td><td>25,792</td></tr>
-<tr><td>2021q1</td><td>50.2%</td><td>21.6%</td><td>25,628</td></tr>
-<tr><td>2021q2</td><td>23.3%</td><td>21.5%</td><td>26,295</td></tr>
-<tr><td>2021q3</td><td>27.2%</td><td>21.9%</td><td>26,670</td></tr>
-<tr><td>2021q4</td><td>26.7%</td><td>22.3%</td><td>26,657</td></tr>
-<tr><td>2022q1</td><td>51.1%</td><td>22.1%</td><td>27,212</td></tr>
-<tr><td>2022q2</td><td>22.5%</td><td>22.3%</td><td>27,062</td></tr>
-<tr><td>2022q3</td><td>24.6%</td><td>22.3%</td><td>27,299</td></tr>
-<tr><td>2022q4</td><td>23.4%</td><td>22.9%</td><td>26,624</td></tr>
-<tr><td>2023q1</td><td>24.2%</td><td>23.4%</td><td>26,114</td></tr>
-<tr><td>2023q2</td><td>24.4%</td><td>23.4%</td><td>26,293</td></tr>
-<tr><td>2023q3</td><td>25.0%</td><td>23.7%</td><td>26,083</td></tr>
-<tr><td>2023q4</td><td>25.4%</td><td>25.0%</td><td>24,895</td></tr>
-<tr><td>2024q1</td><td>42.5%</td><td>24.9%</td><td>24,719</td></tr>
-<tr><td>2024q2</td><td>22.1%</td><td>24.7%</td><td>25,610</td></tr>
-<tr><td>2024q3</td><td>25.4%</td><td>26.4%</td><td>23,366</td></tr>
-<tr><td>2024q4</td><td>24.0%</td><td>26.3%</td><td>22,835</td></tr>
-<tr><td>2025q1</td><td>24.3%</td><td>26.4%</td><td>22,507</td></tr>
-<tr><td>2025q2</td><td>24.2%</td><td>26.1%</td><td>22,550</td></tr>
-<tr><td>2025q3</td><td>24.7%</td><td>25.0%</td><td>23,179</td></tr>
-<tr><td>2025q4</td><td>24.7%</td><td>24.2%</td><td>23,391</td></tr>
-<tr><td>2026q1</td><td>25.2%</td><td>23.6%</td><td>23,725</td></tr>
-<tr><td>2026q2</td><td>26.9%</td><td>22.9%</td><td>24,680</td></tr>
-<tr><td>2026q3</td><td>28.8%</td><td>23.1%</td><td>24,127</td></tr>
-</table>
-<p>Average coverage is 26.2% of value and 23.3% of securities.</p>
-<h3>Survivorship bound</h3>
-<p>Delisted names are the main risk because a stock that fails drops out of the price files and out of the tests. If a share d of a leg is delisted with a return of minus 30 percent over the horizon (the Shumway convention for performance delistings) that leg is overstated by about 0.3 d. A missing failure in the short leg understates a long minus short spread and one in the long leg overstates it. A d of 1 percent moves a quarterly spread by 0.3 points. Reported spreads smaller than that should not be read as evidence either way. Coverage is also low because the price files hold mostly US listings while the funds hold many foreign shares. The stock level tests are flagged as survivor tilted.</p></section><section id="conformal-coverage"><h2>Conformal coverage on walk-forward predictions</h2>
-<p>Target is the raw next quarter stock return with a zero point forecast and the score is the absolute return divided by the stock&#x27;s trailing quarterly volatility. Intervals are the return forecast plus or minus the score quantile times volatility. The target level is 90% coverage. Split conformal freezes its calibration after 4 quarters. Adaptive conformal grows its history and moves its level with step 0.05 using each quarter&#x27;s miss rate. A rank target was also tried and holds coverage trivially because ranks are uniform in every quarter so it cannot test shift.</p>
-<table><tr><th>Year</th><th>Split coverage</th><th>Adaptive coverage</th><th>Split width</th><th>Adaptive width</th></tr>
-<tr><td>2023</td><td>0.852</td><td>0.870</td><td>24.077</td><td>25.990</td></tr>
-<tr><td>2024</td><td>0.850</td><td>0.888</td><td>24.077</td><td>27.305</td></tr>
-<tr><td>2025</td><td>0.848</td><td>0.882</td><td>24.077</td><td>27.551</td></tr>
-<tr><td>2026</td><td>0.902</td><td>0.941</td><td>24.077</td><td>29.032</td></tr>
-</table>
-<p>Years within 2 points of target: split 1 of 4 and adaptive 2 of 4.</p>
-<p>Of the 3 years where split conformal missed the 2 point band adaptive conformal restored 2. The preregistered claim needs all of them so it is not supported here. Widths are in units of trailing daily volatility. Years have few quarters so each coverage figure is noisy.</p></section><section id="preregistration"><h2>Preregistration</h2>
-<p>This file lists every question the project will answer. It was committed before any test window number exists. Each question is reported whether the answer is positive or negative. Changes after the first test result are made only by appending a dated amendment below. Existing text is never edited.</p>
-<h3>Rules that apply to every question</h3>
-<ul><li>Every configuration tried is written to the trial ledger. Sharpe ratios are deflated by the ledger count.</li><li>Holdout data is scored once at the end of the modelling phase.</li><li>Features use only data available at the filing acceptance time plus one trading day.</li><li>Neural models use 3 seeds. Standard errors use Newey-West with a lag stated in the result.</li><li>Micro-cap and size split checks are reported next to every headline number.</li></ul>
-<h3>Equity track</h3>
-<ul><li>H1: holdings features predict next-month and next-quarter returns after Fama-French five factor, momentum and OSAP controls.</li><li>H2: nonlinear models beat a linear composite on out-of-sample R squared and on deflated Sharpe.</li><li>H3: predicted buying pressure adds information beyond realised past buying.</li><li>H4: zero-shot time series foundation models do not beat ridge.</li><li>U1-a: pretraining improves out-of-sample rank IC over training from scratch at equal compute.</li><li>U1-b: cross-stock attention beats the same model with attention removed.</li><li>U1-c: out-of-sample performance keeps improving with model size within the tested range.</li><li>U2: the end-to-end portfolio beats the two-stage portfolio on net Sharpe after deflation and on turnover.</li><li>U3: adaptive conformal inference holds coverage within 2 points of target in every calendar year where split conformal does not.</li><li>U4: flow-induced pressure moves prices and at least half of the move reverses within 12 months.</li><li>U5: live rank IC over the first 6 months falls inside the 90 percent bootstrap range of the backtest.</li></ul>
-<h3>Crypto track</h3>
-<ul><li>C1: the best funding forecast beats persistence out of sample by a Diebold-Mariano test and carry returns after costs shrink from 2020 to 2026.</li><li>C2: SSVI beats raw SVI on out-of-sample implied volatility error for held-out strikes and implied volatility exceeds later realised volatility on average. Whether a delta-hedged short straddle earns that premium after bid-ask costs is reported either way.</li><li>C3: the perpetual leads spot on the same venue and the largest venue leads smaller ones at sub-second horizons.</li><li>H6: fitted Avellaneda-Stoikov beats the best fixed spread on PnL per unit of inventory risk on held-out days.</li><li>C4: realised loss versus rebalancing scales with price variance as the model predicts within a stated tolerance and fee income covers it in some pools but not others.</li><li>C5: flow measures predict next-day returns beyond lagged returns and funding. An event study around large flow days shows whether any effect reverses.</li></ul>
-<h3>Amendments</h3>
-<h4>Amendment 1 (2026-12-24): volatility, order flow and hedging studies</h4>
-<p>Written before any data for these studies was downloaded or any model was fit.</p>
-<p>V1 volatility forecasting. Data: one minute klines of USD-M perpetual futures for BTC ETH BNB XRP SOL DOGE ADA LTC from data.binance.vision with checksums. Target: realised variance over the next 1 hour and the next 24 hours from one minute log returns. Models: EWMA, GARCH(1,1), HAR-RV with daily weekly and monthly terms, LSTM, TCN, PatchTST, a small state space model and Kronos zero shot. Split: train to 2023-12-31 then walk forward with yearly refits and test from 2024-01-01 to the last available day. Loss: QLIKE on variance. Tests: Diebold-Mariano against HAR with Newey-West errors and a model confidence set at the 10 percent level.</p>
-<ul><li>V1-a: at least one deep model has lower QLIKE than HAR at the 24 hour horizon pooled over symbols with a Diebold-Mariano t below minus 2.</li><li>V1-b: HAR is excluded from the 10 percent model confidence set at the 1 hour horizon.</li><li>V1-c: replacing the 21 bar volatility estimate in the desk risk layer with the best V1 forecast lowers realised portfolio volatility error against the 20 percent target and does not lower Sharpe by more than 0.1.</li></ul>
-<p>M1 order flow. Data: bookTicker and aggTrades of BTCUSDT and ETHUSDT perpetuals for three consecutive months with checksums. Target: sign and size of the mid price change over 1 5 10 and 60 seconds. Models: order flow imbalance and queue imbalance linear models, logistic regression, gradient boosting, a DeepLOB style CNN LSTM and a small transformer on event sequences. Split by day: first 60 percent train, next 20 percent validation, last 20 percent test.</p>
-<ul><li>M1-a: on test days the best model has directional accuracy above 55 percent at the 1 second horizon excluding zero moves.</li><li>M1-b: the deep models beat the linear order flow model on test log loss at 5 and 10 seconds.</li><li>M1-c: a taker strategy that trades on the best signal at 4 bps per side loses money net of costs. A maker version that only posts on the predicted side is reported with its fill assumption.</li></ul>
-<p>D1 deep hedging. A Heston model calibrated to the stored Deribit SVI surface simulates paths. A neural policy hedges a 30 day at the money call with proportional costs of 2 5 and 10 bps and is compared with Black-Scholes delta hedging at the calibrated volatility and with a no trade band delta hedge.</p>
-<ul><li>D1-a: at every cost level the policy has lower 95 percent expected shortfall of hedging PnL than Black-Scholes delta on held out simulated paths.</li><li>D1-b: the advantage grows with the cost level.</li></ul>
-<p>Anything not listed here is exploratory and is labelled as such.</p></section></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoldingsAlpha: report</title>
+<meta name="description" content="Deep learning and quant research on crypto markets with preregistered claims. Volatility forecasting, order flow, deep hedging, a look-ahead audit and an agentic paper desk.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><nav class="main" aria-label="Main">
+<a class="brand" href="index.html">HoldingsAlpha</a>
+<a href="index.html" aria-current="page">Report</a><a href="demo.html">Labs</a><a href="research.html">Archive</a><a href="results.html">All results</a><a href="https://github.com/hrushh22/HoldingsAlpha">GitHub</a>
+<button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+</nav></header>
+<main id="content">
+<h1>Deep learning on crypto markets, tested against preregistered claims</h1>
+<p class="lede">Five studies on free public data. Each claim was written down and committed before the data was downloaded. Each result is reported with its test. That includes the claims that failed.</p>
+<div class="note">This site runs in demo mode. Every number and chart is drawn in your browser from stored results in the repository. Nothing here calls a market or a model. Live runs are optional. They are GitHub Actions jobs that write hashed paper decisions and forecasts to the repo when someone starts them. <a href="demo.html">Open the interactive labs</a> to explore the data and run the hedging simulator yourself.</div>
+
+<h2 id="verdicts">Verdicts</h2>
+<p>Three preregistered studies and two exploratory ones. A claim counts as supported only if its fixed test passes on held out data.</p>
+<div class="cards" id="cards"></div>
+
+<h2 id="vol">Volatility forecasting (V1)</h2>
+<p>Hourly realised variance of 8 crypto perpetuals from one minute bars. Models are refit each January on earlier data and tested from January 2024 to November 2026. The loss is QLIKE on variance where lower is better. The Diebold-Mariano t compares each model with the preregistered HAR baseline. A negative t means lower loss than HAR.</p>
+<div class="grid2"><div id="vol1"></div><div id="vol24"></div></div>
+<p>At 24 hours the TCN, the S4D state space model and the LSTM beat HAR with t below minus 4.6. That is V1-a. At one hour HAR falls out of the 10 percent model confidence set. That is V1-b. HAR has no last hour term so it reacts slowly at one hour. EWMA and GARCH also beat it there. V1-b alone says little about deep models. V1-c failed inside the desk. The better forecast did not tighten the desk's risk to its target because the drawdown breaker kept risk low for long stretches. <a href="demo.html#vol">Compare forecasts by symbol and date in the volatility lab.</a></p>
+
+<h2 id="flow">Order flow (M1)</h2>
+<p>4.2 billion best bid and ask updates for BTC and ETH perpetuals over three months. The task is the direction of the next mid price move. Accuracy excludes zero moves and comes from 18 held out test days.</p>
+<div id="flowchart"></div>
+<p>The top of the book predicts the next second very well. The edge decays fast and is close to a coin flip at 60 seconds. Gradient boosting on hand built features is the best model in most cells. The transformer beats the linear order flow model at 5 and 10 seconds but the CNN LSTM does not on ETH. So M1-b fails as written. No taker or maker rule makes money after fees. The taker edge is about a tenth of the 8 bps round trip fee. <a href="demo.html#flow">Replay ten minutes of the book with the model's calls.</a></p>
+
+<h2 id="hedge">Deep hedging (D1)</h2>
+<p>A short 30 day at the money BTC call hedged once a day. Paths come from a Heston model calibrated to a live Deribit surface. The metric is the 95 percent expected shortfall of hedging PnL in percent of spot. Lower is better. All numbers are on 100,000 held out paths.</p>
+<div id="hedgechart"></div>
+<p>The neural policy cuts tail loss by about 2.2 points of spot at every cost level. The gap grows with cost by a small but clearly positive amount. That supports both D1-a and D1-b. Most of the gain is already there at zero cost. It comes from Black-Scholes delta being the wrong model in a stochastic volatility world. The deep hedge also has a higher standard deviation. It gives up variance for a thinner tail as its CVaR objective asks. <a href="demo.html#hedge">Run the three hedgers on fresh paths in your browser.</a></p>
+
+<h2 id="audit">Look-ahead audit</h2>
+<p>An open 7B language model drives the desk agents. Does it remember prices? Each prompt holds only a date. The model is asked for the Bitcoin price that day and the next day's direction.</p>
+<div class="grid2"><div id="audit1"></div><div id="audit2"></div></div>
+<p>Before its stated training cutoff the model recalls the price with a median error near 10 percent. After the cutoff the error is 7.7 times larger. Its weights hold price history. It has no skill on next day direction on either side. This is why the desk prompts never show dates or prices from before the decision time. <a href="demo.html#audit">See every recalled price against the truth.</a></p>
+
+<h2 id="desk">Agentic desk</h2>
+<p>Research, risk and execution agents trade 8 perpetuals on eight hour bars from 2022. Their tools only read data up to the decision bar. Hard limits in code are applied after the agents decide. Costs include a 4 bps fee, square root impact and funding.</p>
+<div id="deskchart"></div>
+<p>The risk layer works. It cuts the maximum drawdown from about 65 percent to about 20 percent. The return forecasters do not work. Ridge, a GRU and the Kronos foundation model all lose money after costs. This is an engineering result with no alpha claim. <a href="demo.html#desk">Step through the desk's decisions.</a></p>
+
+<h2 id="methods">Methods</h2>
+<ul>
+<li>Preregistration. Every claim and its test sit in results/preregistration.md. Git history shows each amendment was committed before its data was downloaded.</li>
+<li>Point in time data. Features at time t use data up to t only. Unit tests change every later value and check that no feature moves.</li>
+<li>Walk forward refits. Models are refit each year on earlier data only. Test windows are scored once.</li>
+<li>Proper tests. Diebold-Mariano with Newey-West errors and a Hansen model confidence set for volatility. Paired tests over days for order flow. Paired bootstrap intervals over paths for hedging.</li>
+<li>Verified free data. Bulk files from data.binance.vision checked against their published sha256. OKX and Deribit public APIs with no key. Training on a laptop GPU and the free Kaggle tier.</li>
+</ul>
+
+<h2 id="limits">Limits</h2>
+<ul>
+<li>Each study is one sample with one split. Results can change in another period.</li>
+<li>The deep volatility models get time of day inputs that the preregistered HAR lacks.</li>
+<li>Order flow covers three months of two symbols in one regime. Latency is ignored which flatters every trading rule.</li>
+<li>Deep hedging is tested in a simulated Heston world fitted to one snapshot. Real paths have jumps that Heston misses.</li>
+<li>The audit uses one model and the vendor's stated cutoff. The true cutoff may differ.</li>
+<li>Nothing here is a trading recommendation.</li>
+</ul>
+
+<h2 id="files">Results files</h2>
+<ul class="links" id="links"></ul>
+<p class="small">Every results page is also rendered on <a href="results.html">All results</a>. The older equity research track is kept on the <a href="research.html">Archive</a> page.</p>
+</main>
+<footer>HoldingsAlpha. MIT licence. Built on free public data. Demo mode: stored results only.</footer>
+<script src="js/common.js"></script>
+<script src="js/report.js"></script>
+</body>
+</html>

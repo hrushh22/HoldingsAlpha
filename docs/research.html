@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoldingsAlpha: research archive</title>
+<meta name="description" content="Earlier HoldingsAlpha research views: fund look-through of US stocks from N-PORT filings, a BTC options volatility surface and the funding rate forward test.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><nav class="main" aria-label="Main">
+<a class="brand" href="index.html">HoldingsAlpha</a>
+<a href="index.html">Report</a><a href="demo.html">Labs</a><a href="research.html" aria-current="page">Archive</a><a href="results.html">All results</a><a href="https://github.com/hrushh22/HoldingsAlpha">GitHub</a>
+<button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+</nav></header>
+<main id="content">
+<h1>Research archive</h1>
+<p class="lede">Views from the earlier research track. The equity work on fund holdings found no edge after costs. It is kept here as a record of method next to the options surface and the funding forward test.</p>
+
+<h2 id="look-through">Stock look-through</h2>
+<p>Fund ownership of a US stock each quarter from public N-PORT filings. The views show how many funds hold it, how concentrated they are, how breadth changes and how much conviction weighted buying there is. The stock's own return and risk sit below.</p>
+<div id="stock"></div>
+
+<h2 id="vol-surface">BTC volatility surface</h2>
+<p>A stored snapshot of Deribit BTC options. Dots are market implied volatilities. The line is the fitted SVI slice for that expiry. This snapshot is the only market input to the deep hedging study.</p>
+<div id="surf"></div>
+
+<h2 id="forward-test">Funding rate forward test</h2>
+<p>Forecasts of the next OKX funding rate are written and hashed before each settlement and scored afterwards. This only fills in when the optional live job runs.</p>
+<div id="fwd"></div>
+<p class="small">Results: <a href="https://github.com/hrushh22/HoldingsAlpha/blob/main/results/c2_surface.md">c2_surface.md</a>, <a href="https://github.com/hrushh22/HoldingsAlpha/blob/main/results/c1_funding_carry.md">c1_funding_carry.md</a>, <a href="https://github.com/hrushh22/HoldingsAlpha/blob/main/results/ladder.md">ladder.md</a>, <a href="https://github.com/hrushh22/HoldingsAlpha/blob/main/results/u4_flows.md">u4_flows.md</a>.</p>
+</main>
+<footer>Fund data from CC0 mirrors of SEC N-PORT filings. Options data from the Deribit public API. Nothing here is a trading recommendation.</footer>
+<script src="js/common.js"></script>
+<script src="js/research.js"></script>
+</body>
+</html>

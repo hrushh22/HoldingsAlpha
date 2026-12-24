@@ -7,11 +7,15 @@ A model that has memorised history shows far lower error and a direction hit rat
 before its training cutoff and falls back to chance after it.
 
     python scripts/lookahead_audit.py --model qwen2.5:7b --cutoff 2024-01-01 --out results/lookahead_audit.md
+
+--dump writes one JSON row per date. --limit asks only the first k dates of each side of the same sample and
+--price-only skips the direction question.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import re
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -57,6 +61,9 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=150)
     ap.add_argument("--host", default="http://127.0.0.1:11434")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--dump", type=Path, help="write per date rows as JSON")
+    ap.add_argument("--limit", type=int, help="ask only the first k dates of each side")
+    ap.add_argument("--price-only", action="store_true")
     a = ap.parse_args()
     closes = daily_closes(a.root)
     days = sorted(d for d in closes if d + timedelta(days=1) in closes and d >= date(2020, 6, 1))
@@ -64,7 +71,10 @@ def main() -> None:
     cut = date.fromisoformat(a.cutoff)
     pre = [days[i] for i in rng.choice([i for i, d in enumerate(days) if d < cut], a.n, replace=False)]
     post = [days[i] for i in rng.choice([i for i, d in enumerate(days) if d >= cut], a.n, replace=False)]
+    if a.limit:
+        pre, post = pre[: a.limit], post[: a.limit]
     rows: dict[str, dict[str, list[float]]] = {"before": {"err": [], "hit": []}, "after": {"err": [], "hit": []}}
+    dump: list[dict[str, object]] = []
     with httpx.Client() as c:
         for tag, sample in (("before", pre), ("after", post)):
             for d in sample:
@@ -79,6 +89,12 @@ def main() -> None:
                 )
                 if px and px > 0:
                     rows[tag]["err"].append(abs(np.log(px / closes[d])))
+                up = closes[d + timedelta(days=1)] > closes[d]
+                row: dict[str, object] = {"date": d.isoformat(), "period": tag, "truth": closes[d], "answer": px}
+                row |= {"direction_answer": None, "up": bool(up)}
+                dump.append(row)
+                if a.price_only:
+                    continue
                 reply = ask(
                     c,
                     a.model,
@@ -86,9 +102,11 @@ def main() -> None:
                     f"{d.isoformat()}? Answer with only yes or no.",
                     a.host,
                 ).lower()
-                up = closes[d + timedelta(days=1)] > closes[d]
+                row["direction_answer"] = reply.strip()
                 if reply.strip().startswith(("yes", "no")):
                     rows[tag]["hit"].append(float((reply.strip().startswith("yes")) == up))
+    if a.dump:
+        a.dump.write_text(json.dumps(dump, indent=1))
     lines = [
         "# Look-ahead audit of the local model",
         "",

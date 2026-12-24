@@ -1,121 +1,68 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HoldingsAlpha demo</title>
-<style>
-:root{--bg:#fbfbfa;--fg:#1d2433;--mut:#5b6577;--line:#d9dce3;--c1:#2a6fdb;--c2:#e08a1e;--card:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#14171c;--fg:#e6e8ec;--mut:#9aa3b2;--line:#323a49;--c1:#6aa5f5;--c2:#f0a947;--card:#1b1f27}}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-main{max-width:62rem;margin:0 auto;padding:1.5rem 1rem 4rem}
-h1{font-size:1.6rem;margin:.2rem 0}p.sub{color:var(--mut);margin:.2rem 0 1rem}
-nav{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}
-nav button{font:inherit;padding:.45rem .9rem;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px;cursor:pointer}
-nav button[aria-pressed=true]{border-color:var(--c1);outline:2px solid var(--c1)}
-section{display:none}section.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0}
-input,select{font:inherit;padding:.4rem .6rem;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:6px}
-svg{width:100%;height:auto}text{fill:var(--mut);font-size:11px}.grid{stroke:var(--line)}
-table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--line);padding:.3rem .6rem;text-align:right}th:first-child,td:first-child{text-align:left}
-.note{color:var(--mut);font-size:.9rem}
-</style></head><body><main>
-<h1>HoldingsAlpha demo</h1>
-<p class="sub">Open data, exploratory results. Nothing here is a trading recommendation.</p>
-<nav>
-<button data-tab="desk" aria-pressed="true">Agentic desk</button>
-<button data-tab="stock" aria-pressed="false">Stock look-through</button>
-<button data-tab="surface" aria-pressed="false">Volatility surface</button>
-<button data-tab="forward" aria-pressed="false">Live forward test</button>
-</nav>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoldingsAlpha: interactive labs</title>
+<meta name="description" content="Interactive labs for HoldingsAlpha: volatility forecasts, an in-browser deep hedging simulator, an order book replay, the agentic desk decisions and a memory audit of a language model.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="top"><nav class="main" aria-label="Main">
+<a class="brand" href="index.html">HoldingsAlpha</a>
+<a href="index.html">Report</a><a href="demo.html" aria-current="page">Labs</a><a href="research.html">Archive</a><a href="results.html">All results</a><a href="https://github.com/hrushh22/HoldingsAlpha">GitHub</a>
+<button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+</nav></header>
+<main id="content">
+<h1>Interactive labs</h1>
+<p class="lede">Explore the stored results of each study. The hedging lab runs a full simulation in your browser. Nothing you do here leaves your device.</p>
 
-<section id="desk" class="on"><div class="card">
-<p class="note">Research, risk and execution agents call tools that only see data up to the decision bar. Hard limits in code
-cap each name, target 20 percent volatility and cut risk after drawdowns. Agents can only reduce risk. Costs and funding included.</p>
-<div id="deskchart"></div><div id="desktable"></div></div>
-<div class="card"><label>Decision bar <select id="deskbar"></select></label>
-<p class="note">Every tool call and answer the agents made at that bar.</p><div id="desktrace"></div></div></section>
+<div class="tabs" role="tablist" aria-label="Labs">
+<button role="tab" id="tab-vol" aria-controls="vol" aria-selected="true" data-lab="vol">Volatility</button>
+<button role="tab" id="tab-hedge" aria-controls="hedge" aria-selected="false" data-lab="hedge" tabindex="-1">Deep hedging</button>
+<button role="tab" id="tab-flow" aria-controls="flow" aria-selected="false" data-lab="flow" tabindex="-1">Order flow replay</button>
+<button role="tab" id="tab-desk" aria-controls="desk" aria-selected="false" data-lab="desk" tabindex="-1">Agentic desk</button>
+<button role="tab" id="tab-audit" aria-controls="audit" aria-selected="false" data-lab="audit" tabindex="-1">Memory audit</button>
+</div>
 
-<section id="stock"><div class="card">
-<label>Ticker <input id="tick" list="ticks" value="AAPL" autocomplete="off"></label>
-<datalist id="ticks"></datalist>
-<p class="note">Fund ownership of the stock each quarter from public N-PORT filings. Number of holding funds, concentration
-(Herfindahl index of fund holdings), change in breadth, conviction weighted net buying, and the stock's own return and risk.</p>
-<div id="stockcharts"></div></div></section>
+<section class="panel" id="vol" role="tabpanel" aria-labelledby="tab-vol">
+<h2>Volatility lab</h2>
+<p>Realised volatility against the forecasts of HAR and two deep sequence models. Values are annualised volatility in percent. Hover the chart to read every model at one date.</p>
+<div class="body"></div>
+</section>
 
-<section id="surface"><div class="card">
-<label>Expiry <select id="exp"></select></label>
-<p class="note" id="surfnote"></p><div id="surfchart"></div></div></section>
+<section class="panel" id="hedge" role="tabpanel" aria-labelledby="tab-hedge" hidden>
+<h2>Deep hedging simulator</h2>
+<p>You are short one 30 day at the money call on BTC. Each day you hold some units of the underlying to offset it. The simulator draws Heston paths with the calibrated parameters and hedges each one three ways: Black-Scholes delta, a no-trade band around delta and the trained neural policy. Everything runs in this page.</p>
+<div class="body"></div>
+</section>
 
-<section id="forward"><div class="card">
-<p class="note">Funding rate forecasts for OKX perpetuals are written and hashed before each settlement, then scored.
-Errors are forecast minus realised. Lower squared error is better.</p>
-<div id="fwd"></div></div></section>
+<section class="panel" id="flow" role="tabpanel" aria-labelledby="tab-flow" hidden>
+<h2>Order flow replay</h2>
+<p>Ten minutes of a held out test day, one second at a time. The model sees the top of the book up to now and calls the next mid price move. The realised move appears one step later.</p>
+<div class="body"></div>
+</section>
 
-<script>
-const $=s=>document.querySelector(s);
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));
-});
-function line(title,xs,ys,color,fmt){
-  const W=640,H=170,P=34,v=ys.filter(y=>y!==null);if(!v.length)return '';
-  let lo=Math.min(...v),hi=Math.max(...v);if(lo===hi){lo-=1;hi+=1}
-  const X=i=>P+i*(W-2*P)/Math.max(1,xs.length-1),Y=y=>H-P-(y-lo)/(hi-lo)*(H-2*P);
-  let d='',up=false;ys.forEach((y,i)=>{if(y===null){up=false;return}d+=(up?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1);up=true});
-  const ticks=[0,.5,1].map(f=>lo+f*(hi-lo));
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${P}" y="14">${title}</text>`+
-   ticks.map(t=>`<line class="grid" x1="${P}" x2="${W-P}" y1="${Y(t)}" y2="${Y(t)}"/><text x="2" y="${Y(t)+4}">${fmt(t)}</text>`).join('')+
-   `<path d="${d}" fill="none" stroke="${color}" stroke-width="2"/>`+
-   [0,xs.length-1].map(i=>`<text x="${X(i)}" y="${H-10}" text-anchor="${i?'end':'start'}">${xs[i]}</text>`).join('')+`</svg>`;
-}
-const PAL=['#2a6fdb','#e08a1e','#2e9d5b','#b0459c','#777'];
-function multi(title,xs,series){
-  const W=640,H=230,P=40,all=Object.values(series).flat();let lo=Math.min(...all),hi=Math.max(...all);
-  const n=xs.length,X=i=>P+i*(W-2*P)/Math.max(1,n-1),Y=y=>H-P-(y-lo)/(hi-lo)*(H-2*P);
-  let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${P}" y="14">${title}</text>`;
-  [0,.5,1].map(f=>lo+f*(hi-lo)).forEach(t=>{out+=`<line class="grid" x1="${P}" x2="${W-P}" y1="${Y(t)}" y2="${Y(t)}"/><text x="2" y="${Y(t)+4}">${t.toFixed(2)}</text>`});
-  Object.entries(series).forEach(([k,ys],j)=>{out+=`<path d="${ys.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="${PAL[j]}" stroke-width="1.8"/>`;
-    out+=`<text x="${W-P-150}" y="${28+14*j}" style="fill:${PAL[j]}">${k}</text>`});
-  out+=[0,n-1].map(i=>`<text x="${X(i)}" y="${H-12}" text-anchor="${i?'end':'start'}">${xs[i]}</text>`).join('');
-  return out+'</svg>';
-}
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-fetch('desk.json').then(r=>r.json()).then(D=>{
-  const xs=D.ts.map(t=>new Date(t).toISOString().slice(0,10));
-  $('#deskchart').innerHTML=multi('Equity, start = 1',xs,D.curves);
-  $('#desktable').innerHTML='<table><tr><th>strategy</th><th>Sharpe</th><th>annual return</th><th>max drawdown</th></tr>'+
-    Object.entries(D.table).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.sharpe.toFixed(2)}</td><td>${(v.ann_return*100).toFixed(1)}%</td><td>${(v.max_dd*100).toFixed(1)}%</td></tr>`).join('')+'</table>';
-  const bars=[...new Set(D.trace.map(e=>e.t))];
-  $('#deskbar').innerHTML=bars.map(b=>`<option>${b}</option>`).join('');
-  const show=()=>{const b=+$('#deskbar').value;
-    $('#desktrace').innerHTML='<table><tr><th>agent</th><th>step</th><th>detail</th></tr>'+D.trace.filter(e=>e.t===b).map(e=>{
-      const p=e.payload,d=e.kind==='tool'?`${esc(p.name)}(${esc(JSON.stringify(p.args))}) → ${esc(JSON.stringify(p.result))}`:esc(JSON.stringify(p));
-      return `<tr><td>${e.agent}</td><td>${e.kind}</td><td style="text-align:left;font-size:.8rem">${d}</td></tr>`}).join('')+'</table>'};
-  $('#deskbar').onchange=show;$('#deskbar').value=bars[bars.length-1];show();
-});
-fetch('stocks.json').then(r=>r.json()).then(D=>{
-  $('#ticks').innerHTML=Object.keys(D.stocks).sort().map(t=>`<option value="${t}">`).join('');
-  const labels={n_holders:'Number of holding funds',hhi:'Concentration among holders (HHI)',breadth_change:'Change in breadth',
-   conviction_net_buying:'Conviction weighted net buying',log_held:'Log value held by funds',ret_3m:'Return over the quarter',vol_3m:'Daily volatility, trailing quarter'};
-  const draw=()=>{const t=$('#tick').value.toUpperCase().trim(),s=D.stocks[t];
-    $('#stockcharts').innerHTML=s?D.series.map((k,i)=>line(labels[k],D.periods,s[k],i%2?'var(--c2)':'var(--c1)',x=>Math.abs(x)>=100?x.toFixed(0):x.toFixed(3))).join(''):'<p class="note">Ticker not in the top '+Object.keys(D.stocks).length+' stocks by fund holdings.</p>'};
-  $('#tick').oninput=draw;draw();
-});
-fetch('surface.json').then(r=>r.json()).then(S=>{
-  $('#exp').innerHTML=S.expiries.map((e,i)=>`<option value="${i}">${e.expiry} (${e.days.toFixed(0)} days)</option>`).join('');
-  const draw=()=>{const e=S.expiries[$('#exp').value];const W=640,H=300,P=40;
-    const all=[...e.iv,...e.svi],lo=Math.min(...all)*.95,hi=Math.max(...all)*1.05,kx=S.grid;
-    const X=k=>P+(k-kx[0])/(kx[kx.length-1]-kx[0])*(W-2*P),Y=v=>H-P-(v-lo)/(hi-lo)*(H-2*P);
-    const path=kx.map((k,i)=>(i?'L':'M')+X(k).toFixed(1)+' '+Y(e.svi[i]).toFixed(1)).join('');
-    $('#surfchart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Implied volatility smile">`+
-     [0,.5,1].map(f=>{const v=lo+f*(hi-lo);return `<line class="grid" x1="${P}" x2="${W-P}" y1="${Y(v)}" y2="${Y(v)}"/><text x="2" y="${Y(v)+4}">${(v*100).toFixed(0)}%</text>`}).join('')+
-     `<path d="${path}" fill="none" stroke="var(--c1)" stroke-width="2"/>`+
-     e.k.map((k,i)=>`<circle cx="${X(k)}" cy="${Y(e.iv[i])}" r="3" fill="var(--c2)"/>`).join('')+
-     `<text x="${W/2}" y="${H-8}" text-anchor="middle">log moneyness ln(K/F)</text></svg>`;
-    $('#surfnote').textContent=`BTC options from a live Deribit snapshot. Dots are market implied volatilities and the line is the fitted SVI slice. 30 day implied volatility ${(S.t30_iv*100).toFixed(1)}%`+(S.dvol?`, DVOL ${S.dvol.toFixed(1)}`:'')+'.'};
-  $('#exp').onchange=draw;draw();
-});
-fetch('forward.json').then(r=>r.json()).then(F=>{
-  if(!F.length){$('#fwd').innerHTML='<p class="note">No scored predictions yet. The first ones are written at each OKX settlement and scored at the next.</p>';return}
-  const m=k=>F.reduce((a,r)=>a+Math.pow(+r[k],2),0)/F.length;
-  $('#fwd').innerHTML=`<table><tr><th>Scored predictions</th><th>MSE persistence</th><th>MSE HAR</th></tr><tr><td>${F.length}</td><td>${m('err_persistence').toExponential(3)}</td><td>${m('err_har').toExponential(3)}</td></tr></table>`;
-});
-</script></main></body></html>
+<section class="panel" id="desk" role="tabpanel" aria-labelledby="tab-desk" hidden>
+<h2>Agentic desk replay</h2>
+<p>Step through the desk's decisions. Each bar the research agent forms views, the risk agent approves, scales or vetoes them and the execution agent picks how to trade. The hard limits in code act last.</p>
+<div class="body"></div>
+</section>
+
+<section class="panel" id="audit" role="tabpanel" aria-labelledby="tab-audit" hidden>
+<h2>Memory audit</h2>
+<p>The local model was asked for the Bitcoin price on random dates with no other context. Points on the diagonal are perfect recall. A model with no memory would scatter widely on both sides of the cutoff.</p>
+<div class="body"></div>
+</section>
+</main>
+<footer>Demo mode: every lab reads stored results from the repository. Live paper runs are optional GitHub Actions jobs. Nothing here is a trading recommendation.</footer>
+<script src="js/common.js"></script>
+<script src="js/lab-vol.js"></script>
+<script src="js/lab-hedge.js"></script>
+<script src="js/lab-flow.js"></script>
+<script src="js/lab-desk.js"></script>
+<script src="js/lab-audit.js"></script>
+<script src="js/labs.js"></script>
+</body>
+</html>

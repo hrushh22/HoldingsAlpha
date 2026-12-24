@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/export_forward.py forward docs
-      - run: python3 scripts/build_site.py --results results --out docs/index.html
+      - run: python3 scripts/build_site.py --results results --out docs/results.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

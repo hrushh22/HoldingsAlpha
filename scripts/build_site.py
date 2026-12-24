@@ -1,6 +1,8 @@
 """Render the results folder into one static page.
 
-python scripts/build_site.py --results results --out docs/index.html
+python scripts/build_site.py --results results --out docs/results.html
+
+The report, labs and archive pages in docs/ are hand written. This script only writes the All results page.
 """
 
 from __future__ import annotations
@@ -34,16 +36,49 @@ PAGES = [
 ]
 
 CSS = """
-body{font:16px/1.55 system-ui,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;
-color:#1d2433;background:#fbfbfa}
-h1{font-size:1.8rem}h2{margin-top:2.2rem;border-bottom:1px solid #d9dce3;padding-bottom:.3rem}h3{margin-top:1.4rem}
+:root{color-scheme:light;--bg:#fff;--fg:#191919;--muted:#5c5c5c;--grid:#ebebeb;--card:#f6f6f6;--line:#d6d6d6;--link:#1757ac}
+@media(prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#191919;--fg:#efefef;
+--muted:#a3a3a3;--grid:#2c2c2c;--card:#232323;--line:#444;--link:#84b9f3}}
+
+:root[data-theme="dark"]{color-scheme:dark;--bg:#191919;--fg:#efefef;--muted:#a3a3a3;--grid:#2c2c2c;--card:#232323;--line:#444;--link:#84b9f3}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
+a{color:var(--link)}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
+nav.main{max-width:64rem;margin:0 auto;padding:.65rem 1rem;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+nav.main a{text-decoration:none}nav.main a:hover{text-decoration:underline}
+nav.main .brand{font-weight:700;margin-right:auto;color:var(--fg)}
+nav.main a[aria-current="page"]{color:var(--fg);font-weight:600}
+
+
+button{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;
+padding:.3rem .75rem;cursor:pointer}
+main{max-width:64rem;margin:0 auto;padding:1rem 1rem 4rem}h1{font-size:2rem;line-height:1.2;margin:1.6rem 0 .4rem}
+h2{font-size:1.35rem;margin:2.6rem 0 .5rem;padding-top:.8rem;border-top:1px solid var(--line)}
+h3{margin-top:1.4rem;font-size:1.1rem}
+h4{margin-top:1.2rem}
 table{border-collapse:collapse;margin:1rem 0;font-size:.9rem;display:block;overflow-x:auto}
-th,td{border:1px solid #d9dce3;padding:.35rem .6rem;text-align:right}th:first-child,td:first-child{text-align:left}
-th{background:#eef0f4}.note{background:#fff7e0;border:1px solid #ecd9a0;padding:.7rem 1rem;border-radius:6px}
-svg{max-width:100%;height:auto}a{color:#1b5fb4}
-@media(prefers-color-scheme:dark){body{background:#14171c;color:#e6e8ec}th{background:#222833}th,td{border-color:#323a49}
-h2{border-color:#323a49}.note{background:#2b2616;border-color:#5a4d22}a{color:#7db3f0}}
+th,td{border-bottom:1px solid var(--grid);padding:.32rem .55rem;text-align:right;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}th{background:var(--card);font-weight:600}
+.note{background:var(--card);border-left:4px solid var(--muted);padding:.6rem .9rem;border-radius:6px}
+.toc{columns:2;padding-left:1.1rem}@media(max-width:40rem){.toc{columns:1}}
+svg{max-width:100%;height:auto}svg text{fill:var(--fg)}
+footer{max-width:64rem;margin:0 auto;padding:1rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 """
+
+NAV = (
+    '<header class="top"><nav class="main" aria-label="Main"><a class="brand" href="index.html">HoldingsAlpha</a>'
+    '<a href="index.html">Report</a><a href="demo.html">Labs</a><a href="research.html">Archive</a>'
+    '<a href="results.html" aria-current="page">All results</a><a href="https://github.com/hrushh22/HoldingsAlpha">GitHub</a>'
+    '<button id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button></nav></header>'
+)
+
+THEME_JS = (
+    "(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem('theme')}catch(e){}"
+    "if(s)d.setAttribute('data-theme',s);document.getElementById('theme').addEventListener('click',function(){"
+    "var n=getComputedStyle(d).colorScheme==='dark'?'light':'dark';d.setAttribute('data-theme',n);"
+    "try{localStorage.setItem('theme',n)}catch(e){}})})();"
+)
 
 
 def inline(text: str) -> str:
@@ -103,7 +138,7 @@ def bars(title: str, labels: list[str], series: dict[str, list[float]]) -> str:
     vals = [v for s in series.values() for v in s]
     lo, hi = min(0.0, min(vals)), max(0.0, max(vals))
     span = (hi - lo) or 1.0
-    colors = ["#2a6fdb", "#e08a1e", "#2f9e6a"]
+    colors = ["#257de0", "#f47230", "#00a383"]
     gw = (w - 2 * pad) / len(labels)
     bw = gw * 0.8 / len(series)
     y0 = pad + (hi / span) * (h - 2 * pad)
@@ -150,11 +185,11 @@ def main() -> None:
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     body = [
-        "<h1>HoldingsAlpha results</h1>",
-        '<p class="note">These are exploratory results on open data. None of them is a preregistered test and '
-        "none is a performance claim. Each page lists its limits. The code and data steps are in the "
-        '<a href="https://github.com/hrushh22/HoldingsAlpha">repository</a>. Try the '
-        '<a href="demo.html">interactive demo</a>: stock look-through, volatility surface and live forward test.</p>',
+        "<h1>All results</h1>",
+        '<p class="note">Every results page in the repository rendered as written. '
+        "The preregistered studies come first and the earlier equity research track follows. "
+        'Each page lists its own limits. The <a href="index.html">report</a> summarises the main findings '
+        'and the <a href="demo.html">labs</a> let you explore them.</p>',
     ]
     charts = []
     c1 = a.results / "c1_funding_carry.md"
@@ -177,14 +212,20 @@ def main() -> None:
                 bars("Net Sharpe by model", [r[0] for r in rows], {"Net Sharpe": [float(r[idx]) for r in rows]})
             )
     body += charts
-    for name, title in PAGES:
+    present = [(n, t) for n, t in PAGES if (a.results / n).exists()]
+    toc = "".join(
+        f'<li><a href="#{re.sub(r"[^a-z0-9]+", "-", t.lower())}">{html.escape(t)}</a></li>' for _, t in present
+    )
+    body.insert(2, f'<ul class="toc">{toc}</ul>')
+    for name, title in present:
         p = a.results / name
-        if p.exists():
-            body.append(f'<section id="{re.sub(r"[^a-z0-9]+", "-", title.lower())}">{render(p.read_text())}</section>')
+        body.append(f'<section id="{re.sub(r"[^a-z0-9]+", "-", title.lower())}">{render(p.read_text())}</section>')
     doc = (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>HoldingsAlpha results</title>'
-        f"<style>{CSS}</style></head><body>{''.join(body)}</body></html>"
+        '<meta name="viewport" content="width=device-width,initial-scale=1"><title>HoldingsAlpha: all results</title>'
+        f"<style>{CSS}</style></head><body>{NAV}<main>{''.join(body)}</main>"
+        "<footer>HoldingsAlpha. Rendered from the results folder. Demo mode: stored results only.</footer>"
+        f"<script>{THEME_JS}</script></body></html>"
     )
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(doc)
