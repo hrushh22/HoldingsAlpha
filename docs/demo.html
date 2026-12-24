@@ -20,12 +20,20 @@ table{border-collapse:collapse;font-size:.9rem}td,th{border:1px solid var(--line
 <h1>HoldingsAlpha demo</h1>
 <p class="sub">Open data, exploratory results. Nothing here is a trading recommendation.</p>
 <nav>
-<button data-tab="stock" aria-pressed="true">Stock look-through</button>
+<button data-tab="desk" aria-pressed="true">Agentic desk</button>
+<button data-tab="stock" aria-pressed="false">Stock look-through</button>
 <button data-tab="surface" aria-pressed="false">Volatility surface</button>
 <button data-tab="forward" aria-pressed="false">Live forward test</button>
 </nav>
 
-<section id="stock" class="on"><div class="card">
+<section id="desk" class="on"><div class="card">
+<p class="note">Research, risk and execution agents call tools that only see data up to the decision bar. Hard limits in code
+cap each name, target 20 percent volatility and cut risk after drawdowns. Agents can only reduce risk. Costs and funding included.</p>
+<div id="deskchart"></div><div id="desktable"></div></div>
+<div class="card"><label>Decision bar <select id="deskbar"></select></label>
+<p class="note">Every tool call and answer the agents made at that bar.</p><div id="desktrace"></div></div></section>
+
+<section id="stock"><div class="card">
 <label>Ticker <input id="tick" list="ticks" value="AAPL" autocomplete="off"></label>
 <datalist id="ticks"></datalist>
 <p class="note">Fund ownership of the stock each quarter from public N-PORT filings. Number of holding funds, concentration
@@ -58,6 +66,31 @@ function line(title,xs,ys,color,fmt){
    `<path d="${d}" fill="none" stroke="${color}" stroke-width="2"/>`+
    [0,xs.length-1].map(i=>`<text x="${X(i)}" y="${H-10}" text-anchor="${i?'end':'start'}">${xs[i]}</text>`).join('')+`</svg>`;
 }
+const PAL=['#2a6fdb','#e08a1e','#2e9d5b','#b0459c','#777'];
+function multi(title,xs,series){
+  const W=640,H=230,P=40,all=Object.values(series).flat();let lo=Math.min(...all),hi=Math.max(...all);
+  const n=xs.length,X=i=>P+i*(W-2*P)/Math.max(1,n-1),Y=y=>H-P-(y-lo)/(hi-lo)*(H-2*P);
+  let out=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${P}" y="14">${title}</text>`;
+  [0,.5,1].map(f=>lo+f*(hi-lo)).forEach(t=>{out+=`<line class="grid" x1="${P}" x2="${W-P}" y1="${Y(t)}" y2="${Y(t)}"/><text x="2" y="${Y(t)+4}">${t.toFixed(2)}</text>`});
+  Object.entries(series).forEach(([k,ys],j)=>{out+=`<path d="${ys.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join('')}" fill="none" stroke="${PAL[j]}" stroke-width="1.8"/>`;
+    out+=`<text x="${W-P-150}" y="${28+14*j}" style="fill:${PAL[j]}">${k}</text>`});
+  out+=[0,n-1].map(i=>`<text x="${X(i)}" y="${H-12}" text-anchor="${i?'end':'start'}">${xs[i]}</text>`).join('');
+  return out+'</svg>';
+}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+fetch('desk.json').then(r=>r.json()).then(D=>{
+  const xs=D.ts.map(t=>new Date(t).toISOString().slice(0,10));
+  $('#deskchart').innerHTML=multi('Equity, start = 1',xs,D.curves);
+  $('#desktable').innerHTML='<table><tr><th>strategy</th><th>Sharpe</th><th>annual return</th><th>max drawdown</th></tr>'+
+    Object.entries(D.table).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.sharpe.toFixed(2)}</td><td>${(v.ann_return*100).toFixed(1)}%</td><td>${(v.max_dd*100).toFixed(1)}%</td></tr>`).join('')+'</table>';
+  const bars=[...new Set(D.trace.map(e=>e.t))];
+  $('#deskbar').innerHTML=bars.map(b=>`<option>${b}</option>`).join('');
+  const show=()=>{const b=+$('#deskbar').value;
+    $('#desktrace').innerHTML='<table><tr><th>agent</th><th>step</th><th>detail</th></tr>'+D.trace.filter(e=>e.t===b).map(e=>{
+      const p=e.payload,d=e.kind==='tool'?`${esc(p.name)}(${esc(JSON.stringify(p.args))}) → ${esc(JSON.stringify(p.result))}`:esc(JSON.stringify(p));
+      return `<tr><td>${e.agent}</td><td>${e.kind}</td><td style="text-align:left;font-size:.8rem">${d}</td></tr>`}).join('')+'</table>'};
+  $('#deskbar').onchange=show;$('#deskbar').value=bars[bars.length-1];show();
+});
 fetch('stocks.json').then(r=>r.json()).then(D=>{
   $('#ticks').innerHTML=Object.keys(D.stocks).sort().map(t=>`<option value="${t}">`).join('');
   const labels={n_holders:'Number of holding funds',hhi:'Concentration among holders (HHI)',breadth_change:'Change in breadth',

@@ -106,7 +106,9 @@ def run(
             held = broker.weights
         w_after = broker.weights.copy()
         broker.weights = held
-        broker.step(panel.ret[t + 1], panel.funding[t + 1])
+        # funding settles at the end of the holding window as in live scoring
+        fund = panel.funding[t + 2] if t + 2 < len(panel.ts) else np.zeros(n_sym)
+        broker.step(panel.ret[t + 1], fund)
         broker.weights = w_after
         eq.append(broker.equity)
         ts.append(float(panel.ts[t + 1]))
