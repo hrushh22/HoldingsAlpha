@@ -59,7 +59,21 @@ ignore_missing_imports = true
 follow_imports = "skip"
 
 [[tool.mypy.overrides]]
-module = ["holdingsalpha.dl.*", "tests.dl.*"]
+module = ["holdingsalpha.dl.*", "tests.dl.*", "holdingsalpha.crypto.micro.deep_lob", "tests.micro.test_deep_lob"]
+disallow_subclassing_any = false
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+warn_return_any = false
+
+[[tool.mypy.overrides]]
+module = ["holdingsalpha.vol.deep", "tests.vol.test_deep"]
+disallow_subclassing_any = false
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+warn_return_any = false
+
+[[tool.mypy.overrides]]
+module = ["holdingsalpha.hedging.deep", "tests.hedging.test_deep"]
 disallow_subclassing_any = false
 disallow_untyped_defs = false
 disallow_untyped_calls = false
