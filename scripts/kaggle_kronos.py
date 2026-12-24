@@ -21,7 +21,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO_URL = "https://github.com/hrushh22/HoldingsAlpha.git"
 KRONOS_URL = "https://github.com/shiyu-coder/Kronos.git"
 KRONOS_COMMIT = "67b630e67f6a18c9e9be918d9b4337c960db1e9a"
-USER = os.environ.get("KAGGLE_USER", "hmehta1199")
+USER = os.environ.get("KAGGLE_USER", "")  # your Kaggle username, set in the environment
+if not USER:
+    raise SystemExit("set KAGGLE_USER to your Kaggle username")
 DATASET = "holdingsalpha-bars"
 KERNEL = "holdingsalpha-kronos"
 WORK = Path(os.environ.get("HOLDINGSALPHA_JOBS", ROOT / "runs" / "jobs"))

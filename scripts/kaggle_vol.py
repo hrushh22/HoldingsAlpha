@@ -18,7 +18,9 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-USER = os.environ.get("KAGGLE_USER", "hmehta1199")
+USER = os.environ.get("KAGGLE_USER", "")  # your Kaggle username, set in the environment
+if not USER:
+    raise SystemExit("set KAGGLE_USER to your Kaggle username")
 DATASET = "holdingsalpha-vol"
 KERNEL = "holdingsalpha-vol-deep"
 WORK = Path(os.environ.get("HOLDINGSALPHA_JOBS", ROOT / "runs" / "jobs"))
