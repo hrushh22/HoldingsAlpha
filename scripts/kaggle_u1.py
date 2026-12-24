@@ -25,7 +25,7 @@ KERNEL = "holdingsalpha-u1"
 WORK = Path(os.environ.get("HOLDINGSALPHA_JOBS", ROOT / "runs" / "jobs"))
 
 TEMPLATE = """\
-import subprocess, sys
+import os, subprocess, sys
 from pathlib import Path
 
 def sh(*cmd):
@@ -36,7 +36,7 @@ src = Path("/kaggle/temp/holdingsalpha")
 sh("git", "clone", "-q", {repo!r}, str(src))
 sh("git", "-C", str(src), "checkout", "-q", {commit!r})
 sh(sys.executable, "-m", "pip", "install", "-q", "polars", "pyarrow")
-sh(sys.executable, "-m", "pip", "install", "-q", "--no-deps", "-e", str(src))
+os.environ["PYTHONPATH"] = str(src / "src")
 data = next(Path("/kaggle/input").glob("**/monthly_panel.parquet")).parent
 sh(sys.executable, str(src / "train" / "u1_run.py"), "--data", str(data), "--out", "/kaggle/working",
    "--sizes", {sizes!r}, "--seeds", {seeds!r}, "--pre-steps", {pre!r}, "--ft-steps", {ft!r}, "--hours", {hours!r})
