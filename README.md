@@ -57,6 +57,7 @@ Everything below was built on open data with the code in this repository. Each p
 - results/conformal.md: split and adaptive conformal coverage under shift. Adaptive helps in two of three years where split misses and the preregistered claim is not supported.
 - results/c1_funding_carry.md: funding forecasts beat persistence in 12 of 24 model and symbol pairs and carry earns mostly in 2020 and 2021.
 - results/u2_decision.md: a portfolio layer trained end to end on the Sharpe ratio against the same layer on a separate forecast. End to end looks better but the paired difference and the deflated Sharpe probability do not support the claim.
+- results/u1_transformer.md: a cross-sectional transformer pretrained on prices and fine-tuned on holdings with four sizes and an attention ablation on a free GPU. None of the three preregistered claims is supported.
 - results/c2_surface.md: SVI fits for eight live Deribit expiries and a shared parameter SSVI surface with no calendar or butterfly violations. One snapshot.
 - results/c3_microstructure.md: one half hour of Binance trades with perpetual leading spot by about 50 ms and a Hawkes fit that is poor.
 - results/c4_defi.md: swaps in the Uniswap v3 USDC and WETH pool against the Binance price. About 63 percent of volume trades toward the exchange price and the arbitrage profit is close to fee income.
