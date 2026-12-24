@@ -19,6 +19,7 @@ stats = ["pandas>=2.2", "statsmodels>=0.14", "arch>=7.2"]
 portfolio = ["cvxpy>=1.6", "scikit-learn>=1.6"]
 hub = ["huggingface_hub>=0.27"]
 db = ["duckdb>=1.2"]
+dl = ["torch>=2.4"]
 
 [build-system]
 requires = ["hatchling"]
@@ -51,3 +52,15 @@ follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
+[[tool.mypy.overrides]]
+module = ["holdingsalpha.dl.*", "tests.dl.*"]
+disallow_subclassing_any = false
+disallow_untyped_defs = false
+disallow_untyped_calls = false
+warn_return_any = false
