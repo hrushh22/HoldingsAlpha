@@ -1,0 +1,38 @@
+name: desk-live
+# Runs one paper decision of the agentic desk after each eight hour bar closes and scores earlier ones.
+# Files are committed so the git history timestamps every decision.
+on:
+  schedule:
+    - cron: "20 0,8,16 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: desk-live
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --no-default-groups --group portfolio
+      - name: decide
+        run: uv run --no-sync python scripts/desk_live.py decide
+      - name: score
+        run: uv run --no-sync python scripts/desk_live.py score
+      - name: commit
+        run: |
+          git config user.name "Hrushik Mehta"
+          git config user.email "130918332+hrushh22@users.noreply.github.com"
+          git add forward/desk
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Desk live $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
+          git push origin main
