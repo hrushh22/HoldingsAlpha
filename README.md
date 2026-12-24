@@ -56,8 +56,16 @@ Everything below was built on open data with the code in this repository. Each p
 - results/h1_exploratory.md: holdings signals with size and momentum and reversal controls. Conviction weighted buying and ownership breadth change show little. Number of holders has a significant slope that disagrees with its quintile spread.
 - results/conformal.md: split and adaptive conformal coverage under shift. Adaptive helps in two of three years where split misses and the preregistered claim is not supported.
 - results/c1_funding_carry.md: funding forecasts beat persistence in 12 of 24 model and symbol pairs and carry earns mostly in 2020 and 2021.
+- results/u2_decision.md: a portfolio layer trained end to end on the Sharpe ratio against the same layer on a separate forecast. End to end looks better but the paired difference and the deflated Sharpe probability do not support the claim.
+- results/c2_surface.md: SVI fits for eight live Deribit expiries and a shared parameter SSVI surface with no calendar or butterfly violations. One snapshot.
+- results/c3_microstructure.md: one half hour of Binance trades with perpetual leading spot by about 50 ms and a Hawkes fit that is poor.
+- results/c4_defi.md: swaps in the Uniswap v3 USDC and WETH pool against the Binance price. About 63 percent of volume trades toward the exchange price and the arbitrage profit is close to fee income.
+- results/u4_flows.md: inferred mutual fund flows and a price move that reverses over the following year. The flow is inferred so read it as descriptive.
+- results/coverage.md: how much of fund equity value has prices and how delisting would move the spreads.
+- docs/demo.html: an interactive page with stock look-through and the volatility surface and the live forward test.
 - results/pilot.md: a first pass with prices implied by fund filings.
 - results/preregistration.md: every question the project will answer written before any test window number existed.
+- forward/equity: frozen out of sample equity scores that are scored when the labels arrive.
 - forward/: live funding forecasts for OKX perpetuals written and hashed before each settlement and scored afterward.
 - A results page is built from these files by scripts/build_site.py into docs/index.html.
 

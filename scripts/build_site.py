@@ -18,6 +18,10 @@ PAGES = [
     ("u1_transformer.md", "Deep learning: cross-sectional transformer"),
     ("u2_decision.md", "Portfolios: two-stage versus end-to-end"),
     ("c2_surface.md", "Crypto: options surface snapshot"),
+    ("c3_microstructure.md", "Crypto: lead-lag and order flow"),
+    ("c4_defi.md", "Crypto: DeFi arbitrage and fees"),
+    ("u4_flows.md", "Equity: fund flow pressure"),
+    ("coverage.md", "Data coverage and survivorship"),
     ("conformal.md", "Conformal coverage"),
     ("preregistration.md", "Preregistration"),
 ]
