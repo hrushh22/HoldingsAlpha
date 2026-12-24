@@ -11,6 +11,12 @@ import re
 from pathlib import Path
 
 PAGES = [
+    ("v1_volatility.md", "Volatility forecasting: deep models against HAR"),
+    ("m1_orderflow.md", "Order flow: short horizon prediction and tradability"),
+    ("d1_deep_hedging.md", "Deep hedging with transaction costs"),
+    ("desk_backtest_gru.md", "Agentic desk backtest"),
+    ("lookahead_audit.md", "Look-ahead audit of the local model"),
+    ("kronos_vs_gru.md", "Foundation model against ridge and GRU"),
     ("c1_funding_carry.md", "Crypto: funding forecasts and carry"),
     ("ladder.md", "Equities: model ladder"),
     ("h1_exploratory.md", "Equities: factor controlled signals"),

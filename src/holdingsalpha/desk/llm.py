@@ -30,7 +30,7 @@ class LLM(Protocol):
 class OllamaLLM:
     """Chat with a local model through the Ollama HTTP API. Needs no key and no network beyond localhost."""
 
-    def __init__(self, model: str = "qwen2.5:3b", host: str = "http://127.0.0.1:11434", timeout: float = 300.0) -> None:
+    def __init__(self, model: str = "qwen2.5:7b", host: str = "http://127.0.0.1:11434", timeout: float = 300.0) -> None:
         self.name = f"ollama:{model}"
         self.model, self.host, self.timeout = model, host, timeout
 
@@ -40,10 +40,14 @@ class OllamaLLM:
             "messages": [{k: v for k, v in m.items() if k != "name"} for m in messages],
             "tools": [{"type": "function", "function": t} for t in tools],
             "stream": False,
-            "options": {"temperature": 0.0, "seed": 0, "num_ctx": 4096},
+            "options": {"temperature": 0.0, "seed": 0, "num_ctx": 4096, "num_predict": 400},
         }
-        r = httpx.post(f"{self.host}/api/chat", json=body, timeout=self.timeout)
-        r.raise_for_status()
+        try:
+            r = httpx.post(f"{self.host}/api/chat", json=body, timeout=self.timeout)
+            r.raise_for_status()
+        except httpx.HTTPError:
+            # the agent loop treats an empty reply as a failed step and falls back
+            return Reply("")
         msg = r.json()["message"]
         calls = [
             ToolCall(c["function"]["name"], _args(c["function"].get("arguments", {})))
