@@ -125,7 +125,52 @@ h2{border-color:#323a49}.note{background:#2b2616;border-color:#5a4d22}a{color:#7
 <tr><td>hhi</td><td>larger half</td><td>25</td><td>-0.0392</td><td>-2.03</td><td>0.32</td><td>-0.0177</td><td>-2.72</td></tr>
 </table>
 <h3>Reading</h3>
-<ul><li>The two change signals from the literature show no reliable relation with next quarter returns.</li><li>The two ownership level signals look stronger but eight signal and universe pairs were tried. A multiple testing bar is about 2.7 and the level signals do not clear it on rank IC.</li><li>Ownership level is close to a size and popularity measure and no controls are applied in this pilot.</li><li>25 quarters is a short sample and prices implied by filings are noisy. Nothing here is a finding.</li><li>The preregistered H1 test uses factor controls and real prices and has not been run.</li></ul></section><section id="portfolios-two-stage-versus-end-to-end"><h2>U2: two-stage versus end-to-end portfolios</h2>
+<ul><li>The two change signals from the literature show no reliable relation with next quarter returns.</li><li>The two ownership level signals look stronger but eight signal and universe pairs were tried. A multiple testing bar is about 2.7 and the level signals do not clear it on rank IC.</li><li>Ownership level is close to a size and popularity measure and no controls are applied in this pilot.</li><li>25 quarters is a short sample and prices implied by filings are noisy. Nothing here is a finding.</li><li>The preregistered H1 test uses factor controls and real prices and has not been run.</li></ul></section><section id="deep-learning-cross-sectional-transformer"><h2>U1: cross-sectional transformer with pretraining</h2>
+<p>Walk-forward rank information coefficient over 16 test quarters on the holdings frame. Each cell is the mean over test quarters with a Newey-West t statistic. The model sees price features for all stocks and the holdings features through a branch that starts at zero. Pretraining uses monthly price features of 4,090 tickers. Fine-tuning and testing use the holdings quarters with a two quarter embargo. Models were trained on a free Kaggle GPU.</p>
+<h3>Mean rank IC by size and variant</h3>
+<table><tr><th>size</th><th>pre_attn</th><th>pre_mlp</th><th>scratch_attn</th><th>scratch_mlp</th></tr>
+<tr><td>32</td><td>+0.0183 (t 1.03)</td><td>+0.0127 (t 0.72)</td><td>+0.0133 (t 0.85)</td><td>+0.0124 (t 0.99)</td></tr>
+<tr><td>64</td><td>+0.0310 (t 1.88)</td><td>+0.0111 (t 0.69)</td><td>+0.0074 (t 0.49)</td><td>+0.0132 (t 0.92)</td></tr>
+<tr><td>128</td><td>-0.0078 (t -0.33)</td><td>+0.0190 (t 1.48)</td><td>-0.0011 (t -0.07)</td><td>+0.0099 (t 0.64)</td></tr>
+<tr><td>256</td><td>+0.0261 (t 1.13)</td><td>+0.0214 (t 1.77)</td><td>+0.0151 (t 1.19)</td><td>+0.0114 (t 0.73)</td></tr>
+</table>
+<h3>Paired differences</h3>
+<p>Mean IC difference with Newey-West t over the same test quarters.</p>
+<table><tr><th>claim</th><th>size</th><th>comparison</th><th>mean</th><th>t</th></tr>
+<tr><td>U1-a</td><td>32</td><td>pre_attn minus scratch_attn</td><td>+0.0050</td><td>0.54</td></tr>
+<tr><td>U1-a</td><td>32</td><td>pre_mlp minus scratch_mlp</td><td>+0.0003</td><td>0.04</td></tr>
+<tr><td>U1-b</td><td>32</td><td>pre_attn minus pre_mlp</td><td>+0.0056</td><td>0.94</td></tr>
+<tr><td>U1-b</td><td>32</td><td>scratch_attn minus scratch_mlp</td><td>+0.0009</td><td>0.14</td></tr>
+<tr><td>U1-a</td><td>64</td><td>pre_attn minus scratch_attn</td><td>+0.0236</td><td>1.87</td></tr>
+<tr><td>U1-a</td><td>64</td><td>pre_mlp minus scratch_mlp</td><td>-0.0021</td><td>-0.37</td></tr>
+<tr><td>U1-b</td><td>64</td><td>pre_attn minus pre_mlp</td><td>+0.0199</td><td>1.11</td></tr>
+<tr><td>U1-b</td><td>64</td><td>scratch_attn minus scratch_mlp</td><td>-0.0058</td><td>-0.85</td></tr>
+<tr><td>U1-a</td><td>128</td><td>pre_attn minus scratch_attn</td><td>-0.0067</td><td>-0.50</td></tr>
+<tr><td>U1-a</td><td>128</td><td>pre_mlp minus scratch_mlp</td><td>+0.0090</td><td>0.94</td></tr>
+<tr><td>U1-b</td><td>128</td><td>pre_attn minus pre_mlp</td><td>-0.0268</td><td>-1.39</td></tr>
+<tr><td>U1-b</td><td>128</td><td>scratch_attn minus scratch_mlp</td><td>-0.0110</td><td>-1.82</td></tr>
+<tr><td>U1-a</td><td>256</td><td>pre_attn minus scratch_attn</td><td>+0.0110</td><td>0.58</td></tr>
+<tr><td>U1-a</td><td>256</td><td>pre_mlp minus scratch_mlp</td><td>+0.0100</td><td>1.37</td></tr>
+<tr><td>U1-b</td><td>256</td><td>pre_attn minus pre_mlp</td><td>+0.0047</td><td>0.24</td></tr>
+<tr><td>U1-b</td><td>256</td><td>scratch_attn minus scratch_mlp</td><td>+0.0037</td><td>0.38</td></tr>
+</table>
+<h3>Size trend (U1-c)</h3>
+<p>Mean IC of the pretrained attention model by size: 32: +0.0183, 64: +0.0310, 128: -0.0078, 256: +0.0261. Performance is not monotone in size.</p>
+<h3>Pretraining</h3>
+<table><tr><th>model</th><th>parameters</th><th>validation IC</th><th>minutes</th></tr>
+<tr><td>32_attn</td><td>25,985</td><td>+0.1746</td><td>1.2</td></tr>
+<tr><td>32_mlp</td><td>19,649</td><td>+0.1318</td><td>1.4</td></tr>
+<tr><td>64_attn</td><td>101,121</td><td>+0.0960</td><td>2.5</td></tr>
+<tr><td>64_mlp</td><td>76,161</td><td>+0.1322</td><td>2.7</td></tr>
+<tr><td>128_attn</td><td>795,393</td><td>+0.1296</td><td>7.3</td></tr>
+<tr><td>128_mlp</td><td>597,249</td><td>+0.1348</td><td>8.0</td></tr>
+<tr><td>256_attn</td><td>3,163,649</td><td>+0.1185</td><td>15.0</td></tr>
+<tr><td>256_mlp</td><td>2,374,145</td><td>+0.1164</td><td>17.1</td></tr>
+</table>
+<h3>Reading</h3>
+<ul><li>A claim is supported only if the paired difference is positive with a t statistic above 2 and the pattern holds at more than one size. Each cell above is one of many tries so a t near 2 is weak evidence.</li><li>Fine-tuning data is about 26 quarters of one universe. Small models and noisy labels make null results likely and they would not show that pretraining or attention are useless in general.</li><li>The stock universe is survivor tilted. See coverage.md.</li></ul>
+<h3>Outcome</h3>
+<ul><li>U1-a is not supported. Pretraining helps in 5 of 8 paired comparisons but no difference has a t statistic above 2.</li><li>U1-b is not supported. Attention beats the plain model in 5 of 8 comparisons and loses clearly at size 128.</li><li>U1-c is not supported. Performance is not monotone in size.</li><li>No cell has a mean IC with t above 2 and the largest is 0.031. The validation IC during pretraining is about 0.12 to 0.17 on price features alone so the price signal is learnable and the holdings signal adds little.</li></ul></section><section id="portfolios-two-stage-versus-end-to-end"><h2>U2: two-stage versus end-to-end portfolios</h2>
 <p>Both use the same per-stock network on 13 price and holdings features. Two-stage fits the rank of the next return then feeds the forecast to a dollar neutral mean-variance layer. End-to-end trains the network through that layer to maximise the Sharpe ratio of the resulting book. The layer uses a diagonal covariance from trailing volatility and unit gross exposure. Costs are 20 basis points per unit traded. Test quarters 16 from 2022-06-30 to 2026-03-31. Three seeds are averaged. Returns are winsorised to the range -50 percent to 100 percent.</p>
 <table><tr><th>Method</th><th>Gross Sharpe</th><th>Net Sharpe</th><th>Net mean per quarter</th><th>NW t</th><th>Turnover</th><th>Effective names</th></tr>
 <tr><td>two_stage</td><td>0.23</td><td>-0.05</td><td>-0.0004</td><td>-0.15</td><td>1.17</td><td>709</td></tr>
@@ -151,7 +196,68 @@ h2{border-color:#323a49}.note{background:#2b2616;border-color:#5a4d22}a{color:#7
 <h3>Variance risk premium reading</h3>
 <p>Surface implied volatility at 30 days 58.6%. DVOL 63.8. Realised volatility over the last 30 days of the downloaded Binance files 49.0%. The files end earlier. Implied minus realised +9.6% but the windows differ. One snapshot proves nothing.</p>
 <h3>Reading</h3>
-<ul><li>This is one live snapshot so it demonstrates the surface tooling and not a trading result.</li><li>SSVI fits worse than per-expiry SVI here because it shares parameters across expiries. In return its conditions rule out butterfly and calendar arbitrage by construction. That is the trade it offers.</li><li>The preregistered C2 question needs many snapshots. The hourly collector is building that history.</li></ul></section><section id="conformal-coverage"><h2>Conformal coverage on walk-forward predictions</h2>
+<ul><li>This is one live snapshot so it demonstrates the surface tooling and not a trading result.</li><li>SSVI fits worse than per-expiry SVI here because it shares parameters across expiries. In return its conditions rule out butterfly and calendar arbitrage by construction. That is the trade it offers.</li><li>The preregistered C2 question needs many snapshots. The hourly collector is building that history.</li></ul></section><section id="crypto-lead-lag-and-order-flow"><h2>C3: BTCUSDT microstructure on 2026-11-10</h2>
+<p>Trades from data.binance.vision, each file checked against its published checksum. The window is 14:00 to 14:30 UTC for lead-lag and the first two minutes of it for the Hawkes fit.</p>
+<h3>Perpetual and spot lead-lag</h3>
+<p>Trades in the window: spot 9,836 and perpetual 18,300 distinct timestamps. Hayashi-Yoshida correlation of log price changes with the perpetual shifted by each lag between minus and plus half a second. A positive lag means the perpetual follows spot.</p>
+<p>Correlation is highest at a lag of -50 ms. The ratio of squared correlation at positive to negative lags is 0.55. A ratio above one means spot leads the perpetual.</p>
+<h3>Order flow clustering</h3>
+<p>Bivariate Hawkes fit on 5,283 perpetual market orders. Branching ratio 0.73, which is the share of orders triggered by earlier orders. Time rescaling KS statistics by mark: 0.585 (p 0.000), 0.547 (p 0.000).</p>
+<h3>Reading</h3>
+<ul><li>One day and one window show the tooling. They are not a result about the market in general.</li><li>A small KS p value means the exponential kernel does not fully describe the flow.</li><li>The ratio is below one and the peak lag is negative so the perpetual moved first by about 50 ms in this window. That fits the common view that derivatives lead spot but one half hour does not establish it.</li><li>The KS statistics near 0.55 are a poor fit. Trades are split into many fills at nearly the same instant and the one exponential kernel cannot reproduce that. A sum of two kernels or aggregation of fills would be next.</li></ul></section><section id="crypto-defi-arbitrage-and-fees"><h2>C4: Uniswap v3 USDC/WETH 0.05 percent pool on 2026-12-22</h2>
+<p>Swap logs from a free public Ethereum RPC for the pool 0x88e6...5640. The reference price is the last Binance ETHUSDT spot trade before each block. The window is 18:00 to 24:00 UTC.</p>
+<h3>Results</h3>
+<ul><li>Swaps in the window: 2,146 in 922 blocks. Volume $16.2 million.</li><li>Swaps that trade toward the Binance price from outside the fee band: 42.6% of swaps and 62.7% of volume.</li><li>Gross profit of those swaps at the Binance price: $7,969. This is a proxy for LVR on the part of the flow that looks like arbitrage.</li><li>Fee income on all volume at 0.05 percent: $8,087. Fees paid by the flagged swaps: $5,073.</li><li>Gross arbitrage profit as a share of fees on all volume: 98.5%.</li></ul>
+<h3>Limits</h3>
+<ul><li>One pool and one six hour window. Not a result about DeFi in general.</li><li>The Binance price is a spot trade and the fee band uses the pool fee only. Gas and the time between the exchange trade and the block are ignored so the flag misses some arbitrage and includes some noise.</li><li>Profit is measured against the Binance price at the block time and is before gas. Swap amounts include the fee the swapper pays so the profit is already net of the pool fee.</li><li>Public nodes serve logs only for roughly the last day or two so the window cannot be moved far back.</li></ul></section><section id="equity-fund-flow-pressure"><h2>U4: fund flow pressure and price reversal</h2>
+<p>Fund flow is inferred as the change in net assets not explained by the return of the prior quarter holdings. Only funds with at least 80% of net assets in matched common stock are used and flows are clipped at the 1st and 99th percentiles. Pressure on a stock is the value weighted flow of its holders in the prior quarter with at least 20 holders. Each quarter the top decile is compared with the bottom decile. Funds are limited to calendar quarter end reports.</p>
+<p>Funds with a usable flow: 36,687 fund quarters. Stock quarters with pressure: 46,805.</p>
+<h3>Top minus bottom decile return</h3>
+<p>Horizon 0 is the quarter of the flow and horizon k is the k-th quarter after it. Newey-West t.</p>
+<table><tr><th>horizon</th><th>mean</th><th>t</th><th>quarters</th></tr>
+<tr><td>0</td><td>+0.0375</td><td>3.28</td><td>27</td></tr>
+<tr><td>1</td><td>-0.0157</td><td>-1.75</td><td>27</td></tr>
+<tr><td>2</td><td>-0.0077</td><td>-0.75</td><td>27</td></tr>
+<tr><td>3</td><td>-0.0114</td><td>-1.00</td><td>26</td></tr>
+<tr><td>4</td><td>-0.0116</td><td>-1.18</td><td>25</td></tr>
+</table>
+<p>Sum of the next four quarters has mean -0.0441 with t -2.51. Share of the first quarter move that reverses within a year is 148%.</p>
+<h3>Reading</h3>
+<ul><li>U4 claims the flow move reverses by at least half within 12 months.</li><li>The inferred flow is noisy and the horizon 0 return overlaps the period in which the flow is measured. The ratio above is therefore a descriptive number and not a causal estimate.</li><li>Prices come from the free per ticker files so delisted names are missing.</li></ul></section><section id="data-coverage-and-survivorship"><h2>Price coverage of fund equity holdings</h2>
+<p>Share of reported common stock value and of distinct securities that have a price history in the free per ticker price files. Securities without prices include foreign listings and delisted names.</p>
+<table><tr><th>quarter</th><th>value covered</th><th>securities covered</th><th>securities</th></tr>
+<tr><td>2019q4</td><td>8.2%</td><td>24.3%</td><td>20,835</td></tr>
+<tr><td>2020q1</td><td>9.9%</td><td>20.7%</td><td>24,900</td></tr>
+<tr><td>2020q2</td><td>24.6%</td><td>20.5%</td><td>25,443</td></tr>
+<tr><td>2020q3</td><td>25.2%</td><td>20.4%</td><td>26,077</td></tr>
+<tr><td>2020q4</td><td>26.0%</td><td>21.0%</td><td>25,792</td></tr>
+<tr><td>2021q1</td><td>50.2%</td><td>21.6%</td><td>25,628</td></tr>
+<tr><td>2021q2</td><td>23.3%</td><td>21.5%</td><td>26,295</td></tr>
+<tr><td>2021q3</td><td>27.2%</td><td>21.9%</td><td>26,670</td></tr>
+<tr><td>2021q4</td><td>26.7%</td><td>22.3%</td><td>26,657</td></tr>
+<tr><td>2022q1</td><td>51.1%</td><td>22.1%</td><td>27,212</td></tr>
+<tr><td>2022q2</td><td>22.5%</td><td>22.3%</td><td>27,062</td></tr>
+<tr><td>2022q3</td><td>24.6%</td><td>22.3%</td><td>27,299</td></tr>
+<tr><td>2022q4</td><td>23.4%</td><td>22.9%</td><td>26,624</td></tr>
+<tr><td>2023q1</td><td>24.2%</td><td>23.4%</td><td>26,114</td></tr>
+<tr><td>2023q2</td><td>24.4%</td><td>23.4%</td><td>26,293</td></tr>
+<tr><td>2023q3</td><td>25.0%</td><td>23.7%</td><td>26,083</td></tr>
+<tr><td>2023q4</td><td>25.4%</td><td>25.0%</td><td>24,895</td></tr>
+<tr><td>2024q1</td><td>42.5%</td><td>24.9%</td><td>24,719</td></tr>
+<tr><td>2024q2</td><td>22.1%</td><td>24.7%</td><td>25,610</td></tr>
+<tr><td>2024q3</td><td>25.4%</td><td>26.4%</td><td>23,366</td></tr>
+<tr><td>2024q4</td><td>24.0%</td><td>26.3%</td><td>22,835</td></tr>
+<tr><td>2025q1</td><td>24.3%</td><td>26.4%</td><td>22,507</td></tr>
+<tr><td>2025q2</td><td>24.2%</td><td>26.1%</td><td>22,550</td></tr>
+<tr><td>2025q3</td><td>24.7%</td><td>25.0%</td><td>23,179</td></tr>
+<tr><td>2025q4</td><td>24.7%</td><td>24.2%</td><td>23,391</td></tr>
+<tr><td>2026q1</td><td>25.2%</td><td>23.6%</td><td>23,725</td></tr>
+<tr><td>2026q2</td><td>26.9%</td><td>22.9%</td><td>24,680</td></tr>
+<tr><td>2026q3</td><td>28.8%</td><td>23.1%</td><td>24,127</td></tr>
+</table>
+<p>Average coverage is 26.2% of value and 23.3% of securities.</p>
+<h3>Survivorship bound</h3>
+<p>Delisted names are the main risk because a stock that fails drops out of the price files and out of the tests. If a share d of a leg is delisted with a return of minus 30 percent over the horizon (the Shumway convention for performance delistings) that leg is overstated by about 0.3 d. A missing failure in the short leg understates a long minus short spread and one in the long leg overstates it. A d of 1 percent moves a quarterly spread by 0.3 points. Reported spreads smaller than that should not be read as evidence either way. Coverage is also low because the price files hold mostly US listings while the funds hold many foreign shares. The stock level tests are flagged as survivor tilted.</p></section><section id="conformal-coverage"><h2>Conformal coverage on walk-forward predictions</h2>
 <p>Target is the raw next quarter stock return with a zero point forecast and the score is the absolute return divided by the stock&#x27;s trailing quarterly volatility. Intervals are the return forecast plus or minus the score quantile times volatility. The target level is 90% coverage. Split conformal freezes its calibration after 4 quarters. Adaptive conformal grows its history and moves its level with step 0.05 using each quarter&#x27;s miss rate. A rank target was also tried and holds coverage trivially because ranks are uniform in every quarter so it cannot test shift.</p>
 <table><tr><th>Year</th><th>Split coverage</th><th>Adaptive coverage</th><th>Split width</th><th>Adaptive width</th></tr>
 <tr><td>2023</td><td>0.852</td><td>0.870</td><td>24.077</td><td>25.990</td></tr>
