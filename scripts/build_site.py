@@ -12,6 +12,7 @@ from pathlib import Path
 
 PAGES = [
     ("v1_volatility.md", "Volatility forecasting: deep models against HAR"),
+    ("v1c_desk_vol.md", "Volatility forecasts inside the desk risk layer"),
     ("m1_orderflow.md", "Order flow: short horizon prediction and tradability"),
     ("d1_deep_hedging.md", "Deep hedging with transaction costs"),
     ("desk_backtest_gru.md", "Agentic desk backtest"),
