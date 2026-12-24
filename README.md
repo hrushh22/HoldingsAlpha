@@ -36,7 +36,7 @@ flowchart LR
 - Point in time tools. The agents can only call tools that read data up to the decision bar. A unit test changes every later bar and checks that no tool output moves.
 - Risk in code. Name caps, a volatility target, a gross cap and a drawdown breaker are applied after the agents decide. An agent can only lower risk.
 - Local model. The agents run on Qwen2.5 7B (Apache 2.0) through Ollama on a laptop. No paid API.
-- Live and tamper evident. A GitHub Actions job writes a desk decision every eight hours with its sha256 before the outcome exists and scores it afterwards. Funding forecasts and frozen equity scores follow the same pattern.
+- Tamper evident live runs. In live mode a job writes each desk decision and funding forecast with its sha256 before the outcome exists and scores it afterwards. See Demo and live below.
 - Preregistration. results/preregistration.md holds every claim. Its git history shows each amendment was committed before the matching data was downloaded.
 
 ## Results pages
@@ -84,9 +84,35 @@ python scripts/lookahead_audit.py --model qwen2.5:7b --cutoff 2024-01-01 --out r
 make check
 ```
 
+## Demo and live
+
+The project runs in two modes.
+
+Demo (default). Everything in the results pages and the demo site comes from stored data and finished runs. Nothing runs on a schedule and nothing needs an account. This is enough to understand and check the project.
+
+Live (optional). Three GitHub Actions jobs fetch fresh public data and write hashed records to the repo:
+- desk-live: one paper decision of the agentic desk on OKX public prices, scored on the next bar. No orders are sent anywhere.
+- forward-test: a forecast of the next OKX funding rate written before it settles and scored afterwards.
+- crypto-collect: one snapshot of the free crypto sources.
+
+To run live once, open the Actions tab, pick a job and press Run workflow. To run live continuously, uncomment the schedule lines at the top of the workflow file. The same jobs run locally with python scripts/desk_live.py decide and python scripts/desk_live.py score.
+
 ## Data and compute
 
 All data is free and public with no key: data.binance.vision bulk files checked against their published sha256, the OKX and Deribit public APIs, and for the equity track CC0 mirrors of SEC N-PORT filings and daily prices on Hugging Face. Raw data is never committed. Training used a laptop GPU and the free Kaggle T4. See THIRD_PARTY.md.
+
+| Resource | Use | Terms |
+| --- | --- | --- |
+| data.binance.vision | bars, trades, book updates, funding | free public files, every zip checked against its published sha256 |
+| OKX public API | live paper desk and funding forecasts | free, no key |
+| Deribit public API | options surface snapshot | free, no key |
+| Hugging Face trader298/sec-nport and AYUSHKHAIRE/all-stock-market-data-daily-updates | equity track | CC0 as stated by the publishers, third party copies |
+| Ollama v0.40.25 | runs the local model | MIT, official GitHub release checked against its published sha256 |
+| Qwen2.5 7B | agent model and audit | Apache 2.0 open weights |
+| Kronos-small and its tokenizer | foundation model test | MIT open weights, code pinned to one commit |
+| Kaggle notebooks and GitHub Actions | GPU training and scheduled jobs | free tiers |
+
+No paid service and no card is used. No key or token is stored in the repository.
 
 ## Limits
 

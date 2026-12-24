@@ -2,8 +2,10 @@ name: desk-live
 # Runs one paper decision of the agentic desk after each eight hour bar closes and scores earlier ones.
 # Files are committed so the git history timestamps every decision.
 on:
-  schedule:
-    - cron: "20 0,8,16 * * *"
+  # Demo mode by default: run it from the Actions tab when you want live data.
+  # For continuous live runs uncomment the two lines below.
+  # schedule:
+  #   - cron: "20 0,8,16 * * *"
   workflow_dispatch:
 
 permissions:

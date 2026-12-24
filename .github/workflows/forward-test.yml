@@ -2,8 +2,10 @@ name: forward-test
 # Writes a hashed prediction for the next OKX funding settlement before it happens and scores the earlier
 # ones. Files are committed so the git history timestamps every prediction.
 on:
-  schedule:
-    - cron: "30 7,15,23 * * *"
+  # Demo mode by default: run it from the Actions tab when you want live data.
+  # For continuous live runs uncomment the two lines below.
+  # schedule:
+  #   - cron: "30 7,15,23 * * *"
   workflow_dispatch:
 
 permissions:

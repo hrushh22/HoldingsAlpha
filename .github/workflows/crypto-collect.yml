@@ -2,14 +2,11 @@ name: crypto-collect
 # One snapshot of every free crypto source each hour. Files are kept as run artifacts and, when the
 # HF_TOKEN secret is set, pushed to a private Hugging Face dataset.
 on:
-  schedule:
-    - cron: "17 * * * *"
+  # Demo mode by default: run it from the Actions tab when you want live data.
+  # For continuous live runs uncomment the two lines below.
+  # schedule:
+  #   - cron: "17 * * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - "src/holdingsalpha/crypto/collectors/**"
-      - ".github/workflows/crypto-collect.yml"
 
 permissions:
   contents: read
