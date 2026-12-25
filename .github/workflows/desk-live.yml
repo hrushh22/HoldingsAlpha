@@ -24,7 +24,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-      - run: uv sync --no-default-groups --group portfolio
+      - run: uv sync --locked --no-default-groups --group portfolio
       - name: decide
         run: uv run --no-sync python scripts/desk_live.py decide
       - name: score
@@ -36,5 +36,5 @@ jobs:
           git add forward/desk
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Desk live $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push origin main
