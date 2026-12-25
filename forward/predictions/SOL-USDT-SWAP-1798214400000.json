@@ -1,0 +1,10 @@
+{
+ "har": 5.2404438168927053e-05,
+ "instrument": "SOL-USDT-SWAP",
+ "last_time_ms": 1798185600000,
+ "made_at_ms": 1798198485596,
+ "model": "har-v1",
+ "n_history": 282,
+ "persistence": 0.0001,
+ "target_time_ms": 1798214400000
+}

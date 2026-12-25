@@ -1,0 +1,10 @@
+{
+ "har": 2.0183843407813007e-05,
+ "instrument": "ETH-USDT-SWAP",
+ "last_time_ms": 1798185600000,
+ "made_at_ms": 1798198485594,
+ "model": "har-v1",
+ "n_history": 282,
+ "persistence": -6.9663758e-06,
+ "target_time_ms": 1798214400000
+}
